@@ -350,8 +350,8 @@
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Weekly History (Last 7 Days)</h3>
           <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800">
-            <span class="text-[11px] font-semibold text-zinc-400">All-Time Attempted : Solved Ratio</span>
-            <span id="allTimeRatioBadge" class="font-mono text-xs font-bold text-indigo-300">0 : 0 (0%)</span>
+            <span class="text-[11px] font-semibold text-zinc-400">Lifetime Solved : Attempted</span>
+            <span id="allTimeRatioBadge" class="font-mono text-xs font-bold text-emerald-400">no. of questions solved: 0 : no of questions attempted: 0 (0%)</span>
           </div>
         </div>
         <div id="weeklyHistoryGrid" class="grid grid-cols-2 sm:grid-cols-7 gap-2.5"></div>
@@ -1093,13 +1093,13 @@
         const grid = document.getElementById('weeklyHistoryGrid');
         grid.innerHTML = '';
 
-        // All-time attempted : solved ratio across all sessions
+        // All-time solved : attempted ratio across all sessions
         const allTimeAttempted = state.sessions.reduce((acc, s) => acc + (s.questionsAttempted || 0), 0);
         const allTimeSolved = state.sessions.reduce((acc, s) => acc + s.targets.reduce((a, t) => a + (t.done || 0), 0), 0);
         const ratioPct = allTimeAttempted > 0 ? Math.round((allTimeSolved / allTimeAttempted) * 100) : 0;
         const ratioBadge = document.getElementById('allTimeRatioBadge');
         if (ratioBadge) {
-          ratioBadge.textContent = `${allTimeAttempted} : ${allTimeSolved} (${ratioPct}%)`;
+          ratioBadge.textContent = `no. of questions solved: ${allTimeSolved} : no of questions attempted: ${allTimeAttempted} (${ratioPct}%)`;
         }
 
         const days = [];
