@@ -23,11 +23,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
+    html, body {
+      overflow-x: hidden;
+    }
     body {
       background-color: #09090b;
       color: #f4f4f5;
       font-family: 'Inter', system-ui, sans-serif;
-      zoom: 0.67;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* 15-second red reset flash animation for interval timer */
@@ -168,17 +175,17 @@
 
   <!-- GLOBAL UNDO / REDO TOP BAR -->
   <header class="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
       <!-- Brand / Current Screen Indicator -->
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2 min-w-0">
         <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left group focus:outline-none">
-          <div class="w-8 h-8 rounded-lg bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-bold text-sm group-hover:bg-indigo-600/30 transition">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-bold text-sm group-hover:bg-indigo-600/30 transition">
             S2
           </div>
-          <div class="hidden sm:block leading-tight">
+          <div class="leading-tight min-w-0">
             <div class="text-sm font-bold text-white tracking-tight">Study</div>
             <div class="flex items-center gap-1.5 mt-0.5">
-              <div id="headerScreenLabel" class="text-[11px] text-zinc-400 font-medium truncate max-w-[180px]">Home</div>
+              <div id="headerScreenLabel" class="text-[11px] text-zinc-400 font-medium truncate max-w-[130px] sm:max-w-[200px]">Home</div>
               <button
                 id="headerRenameBtn"
                 type="button"
@@ -193,11 +200,11 @@
       </div>
 
       <!-- Global UNDO & REDO Controls -->
-      <div class="flex items-center gap-2 flex-wrap justify-end">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end w-full sm:w-auto">
         <button
           id="whyUseThisBtn"
           type="button"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400/50 shadow transition active:scale-95"
+          class="inline-flex items-center justify-center gap-1 px-2.5 py-2 sm:py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400/50 shadow transition active:scale-95"
           title="Why use Study?"
         >
           <span>WHY USE THIS?</span>
@@ -206,7 +213,7 @@
         <button
           id="howToUseBtn"
           type="button"
-          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-zinc-950 border border-amber-300/60 shadow transition active:scale-95"
+          class="inline-flex items-center justify-center gap-1 px-2.5 py-2 sm:py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-zinc-950 border border-amber-300/60 shadow transition active:scale-95"
           title="How to use this timer"
         >
           <span>HOW TO USE</span>
@@ -215,7 +222,7 @@
         <button
           id="undoBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-600 disabled:opacity-35 disabled:cursor-not-allowed transition active:scale-95"
+          class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-600 disabled:opacity-35 disabled:cursor-not-allowed transition active:scale-95"
           title="Undo last action (Ctrl+Z)"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -227,7 +234,7 @@
         <button
           id="redoBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-600 disabled:opacity-35 disabled:cursor-not-allowed transition active:scale-95"
+          class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-600 disabled:opacity-35 disabled:cursor-not-allowed transition active:scale-95"
           title="Redo last undone action (Ctrl+Y)"
         >
           <span>REDO</span>
@@ -240,20 +247,20 @@
   </header>
 
   <!-- Toast / Non-blocking Message Banner -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[120] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
   <!-- HOW TO USE Modal -->
   <div
     id="howToUseModal"
-    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
   >
-    <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-amber-400/40 shadow-2xl p-6 space-y-4 my-auto">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-amber-400/40 shadow-2xl p-4 sm:p-6 space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <h3 class="text-base font-extrabold text-amber-300 tracking-wide uppercase">How To Use</h3>
         <button
           id="closeHowToUseBtn"
           type="button"
-          class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
         >
           Close
         </button>
@@ -278,15 +285,15 @@
   <!-- WHY USE THIS? Modal -->
   <div
     id="whyUseThisModal"
-    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
   >
-    <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-indigo-500/40 shadow-2xl p-6 space-y-4 my-auto">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-indigo-500/40 shadow-2xl p-4 sm:p-6 space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <h3 class="text-base font-extrabold text-indigo-400 tracking-wide uppercase">Why Use This?</h3>
         <button
           id="closeWhyUseThisBtn"
           type="button"
-          class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
         >
           Close
         </button>
@@ -310,16 +317,16 @@
   <!-- Full-Screen Question Answer / Extra Time Screen (shown when interval ends) -->
   <div
     id="redAlertOverlay"
-    class="hidden fixed inset-0 z-[100] bg-red-600 flex flex-col items-center justify-center p-6 text-center select-none overflow-y-auto"
+    class="hidden fixed inset-0 z-[100] bg-red-600 flex flex-col items-center justify-center p-3 sm:p-6 text-center select-none overflow-y-auto"
   >
-    <div class="w-full max-w-xl rounded-3xl bg-zinc-900 border border-zinc-800 shadow-2xl p-6 sm:p-8 space-y-6">
+    <div class="w-full max-w-xl max-h-[94vh] overflow-y-auto rounded-3xl bg-zinc-900 border border-zinc-800 shadow-2xl p-5 sm:p-8 space-y-5 sm:space-y-6 my-auto">
       <!-- Hidden legacy elements kept to avoid null refs -->
       <div id="redAlertMessage" class="hidden"></div>
       <div id="redAlertAttempted" class="hidden"></div>
       <div id="redAlertCountdown" class="hidden"></div>
 
       <div class="space-y-1.5">
-        <div id="redAlertTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+        <div id="redAlertTitle" class="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
           Mark the answer for question 1
         </div>
         <div id="redAlertSubtitle" class="text-xs sm:text-sm font-medium text-zinc-400">
@@ -328,7 +335,7 @@
       </div>
 
       <!-- A B C D Options -->
-      <div class="grid grid-cols-4 gap-3">
+      <div class="grid grid-cols-4 gap-2 sm:gap-3">
         <button type="button" data-modal-qopt="A" class="modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95">A</button>
         <button type="button" data-modal-qopt="B" class="modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95">B</button>
         <button type="button" data-modal-qopt="C" class="modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95">C</button>
@@ -345,7 +352,7 @@
           type="text"
           autocomplete="off"
           placeholder="Type answer here..."
-          class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500"
+          class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono text-base sm:text-sm focus:outline-none focus:border-indigo-500"
         />
       </div>
 
@@ -354,32 +361,32 @@
         <div id="redAlertExtraTimePrompt" class="text-sm sm:text-base font-bold text-amber-300">
           need extra time?
         </div>
-        <div class="flex items-center justify-center gap-2.5 flex-wrap">
+        <div class="grid grid-cols-2 sm:flex sm:items-center sm:justify-center gap-2 sm:gap-2.5 flex-wrap">
           <button
             type="button"
             data-extra-sec="10"
-            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+            class="red-extra-time-btn px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
           >
             10 second
           </button>
           <button
             type="button"
             data-extra-sec="120"
-            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+            class="red-extra-time-btn px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
           >
             2 minute
           </button>
           <button
             type="button"
             data-extra-sec="180"
-            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+            class="red-extra-time-btn px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
           >
             3 minute
           </button>
           <button
             type="button"
             data-extra-sec="300"
-            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+            class="red-extra-time-btn px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
           >
             5 minute
           </button>
@@ -387,18 +394,18 @@
       </div>
 
       <!-- Bottom Actions: Mark for later review (yellow) + Done / Next -->
-      <div class="pt-3 border-t border-zinc-800 flex flex-col sm:flex-row items-center gap-3">
+      <div class="pt-3 border-t border-zinc-800 flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3">
         <button
           id="modalMarkReviewBtn"
           type="button"
-          class="w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 transition active:scale-95"
+          class="w-full sm:flex-1 px-4 py-3.5 sm:py-3 rounded-xl text-sm font-bold border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 transition active:scale-95"
         >
           skip for now
         </button>
         <button
           id="modalNextQuestionBtn"
           type="button"
-          class="w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition active:scale-95"
+          class="w-full sm:flex-1 px-4 py-3.5 sm:py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition active:scale-95"
         >
           Save &amp; Next Question →
         </button>
@@ -422,19 +429,19 @@
   </div>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-8">
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
 
     <!-- ==================== SCREEN 1: HOME ==================== -->
-    <section id="screenHome" class="space-y-8">
-      <div class="text-center max-w-2xl mx-auto pt-4 sm:pt-8 space-y-3">
+    <section id="screenHome" class="space-y-6 sm:space-y-8">
+      <div class="text-center max-w-2xl mx-auto pt-2 sm:pt-8 space-y-3">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-400">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Distraction-Free JEE Execution
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
           Lock in. Execute. Stay honest.
         </h1>
-        <p class="text-sm sm:text-base text-zinc-400">
+        <p class="text-sm sm:text-base text-zinc-400 px-2">
           Structured target setup, paced interval timers, theory blocks, and honesty-locked completion.
         </p>
       </div>
@@ -559,22 +566,22 @@
 
       <!-- Date Picker Card -->
       <div class="p-4 sm:p-5 rounded-2xl bg-zinc-900/90 border border-zinc-800 flex flex-col gap-4">
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end justify-between gap-4">
           <!-- Session Name Input (blank, no placeholder) + 1-click Clear button -->
-          <div class="flex-1 min-w-[220px] space-y-1.5">
+          <div class="w-full sm:flex-1 sm:min-w-[220px] space-y-1.5">
             <label for="sessionNameInput" class="block text-sm font-semibold text-zinc-300">Session Name</label>
             <div class="flex items-center gap-2">
               <input
                 id="sessionNameInput"
                 type="text"
                 autocomplete="off"
-                class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-indigo-500"
+                class="flex-1 min-w-0 px-3.5 py-2.5 sm:py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-zinc-100 text-base sm:text-sm focus:outline-none focus:border-indigo-500"
               />
               <button
                 id="clearSessionNameBtn"
                 type="button"
                 title="Clear session name"
-                class="shrink-0 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-rose-600/30 border border-zinc-700 hover:border-rose-500/40 text-zinc-300 hover:text-rose-200 text-xs font-semibold transition active:scale-95"
+                class="shrink-0 px-3 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-rose-600/30 border border-zinc-700 hover:border-rose-500/40 text-zinc-300 hover:text-rose-200 text-xs font-semibold transition active:scale-95"
               >
                 Clear
               </button>
@@ -582,12 +589,12 @@
           </div>
 
           <!-- Session Date -->
-          <div class="flex items-center gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 w-full sm:w-auto">
             <label for="sessionDateInput" class="text-sm font-semibold text-zinc-300">Session Date</label>
             <input
               id="sessionDateInput"
               type="date"
-              class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-indigo-500"
+              class="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-zinc-100 text-base sm:text-sm focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -602,18 +609,18 @@
       <div class="p-4 sm:p-5 rounded-2xl bg-zinc-900/90 border border-zinc-800 space-y-3">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Weekly History (Last 7 Days)</h3>
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 max-w-full">
             <span class="text-[11px] font-semibold text-zinc-400">Lifetime Solved : Attempted</span>
-            <span id="allTimeRatioBadge" class="font-mono text-xs font-bold text-emerald-400">no. of questions solved: 0 : no of questions attempted: 0 (0%)</span>
+            <span id="allTimeRatioBadge" class="font-mono text-[11px] sm:text-xs font-bold text-emerald-400 break-words">no. of questions solved: 0 : no of questions attempted: 0 (0%)</span>
           </div>
         </div>
-        <div id="weeklyHistoryGrid" class="grid grid-cols-2 sm:grid-cols-7 gap-2.5"></div>
+        <div id="weeklyHistoryGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5"></div>
       </div>
     </section>
 
     <!-- ==================== SCREEN 4: EXECUTION ("Begin") ==================== -->
-    <section id="screenExec" class="hidden space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+    <section id="screenExec" class="hidden space-y-5 sm:space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <!-- Mode Toggle: Theory / Questions -->
         <div class="inline-flex p-1 rounded-xl bg-zinc-900 border border-zinc-800">
           <button id="modeTheoryBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-200 transition">
@@ -634,28 +641,28 @@
       </div>
 
       <!-- ===== THEORY MODE ===== -->
-      <div id="theoryPanel" class="hidden space-y-6">
-        <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900 border border-zinc-800 text-center space-y-5">
+      <div id="theoryPanel" class="hidden space-y-5 sm:space-y-6">
+        <div class="p-5 sm:p-8 rounded-2xl bg-zinc-900 border border-zinc-800 text-center space-y-5">
           <div class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Theory Focus Timer</div>
           <div id="theoryTimerDisplay" class="font-mono text-5xl sm:text-7xl font-bold tracking-tight text-white">15:00</div>
-          <div class="flex items-center justify-center gap-2.5 flex-wrap">
-            <button type="button" data-theory-min="10" class="theory-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">10 min</button>
-            <button type="button" data-theory-min="15" class="theory-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">15 min</button>
-            <button type="button" data-theory-min="30" class="theory-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">30 min</button>
+          <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+            <button type="button" data-theory-min="10" class="theory-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">10 min</button>
+            <button type="button" data-theory-min="15" class="theory-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">15 min</button>
+            <button type="button" data-theory-min="30" class="theory-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">30 min</button>
           </div>
           <!-- Custom Theory Time Limit -->
           <div class="flex items-center justify-center gap-2 flex-wrap text-xs">
             <span class="text-zinc-400 font-medium">Custom:</span>
-            <input id="theoryCustomMinInput" type="number" min="0" max="300" placeholder="min" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
+            <input id="theoryCustomMinInput" type="number" min="0" max="300" placeholder="min" class="w-16 px-2.5 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500" />
             <span class="text-zinc-500">:</span>
-            <input id="theoryCustomSecInput" type="number" min="0" max="59" placeholder="sec" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
-            <button id="theoryCustomSetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-600/30 border border-zinc-700 hover:border-indigo-500/50 text-zinc-200 font-semibold transition active:scale-95">Set</button>
+            <input id="theoryCustomSecInput" type="number" min="0" max="59" placeholder="sec" class="w-16 px-2.5 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500" />
+            <button id="theoryCustomSetBtn" type="button" class="px-3.5 py-2 sm:py-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-600/30 border border-zinc-700 hover:border-indigo-500/50 text-zinc-200 font-semibold transition active:scale-95">Set</button>
           </div>
           <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
-            <button id="theoryStartPauseBtn" type="button" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95">
+            <button id="theoryStartPauseBtn" type="button" class="flex-1 sm:flex-none px-6 py-3 sm:py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95">
               Start Timer
             </button>
-            <button id="theoryResetBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition active:scale-95">
+            <button id="theoryResetBtn" type="button" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 rounded-xl text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition active:scale-95">
               Reset
             </button>
           </div>
@@ -664,24 +671,24 @@
       </div>
 
       <!-- ===== QUESTIONS MODE ===== -->
-      <div id="questionsPanel" class="hidden space-y-6">
+      <div id="questionsPanel" class="hidden space-y-5 sm:space-y-6">
         <!-- Live Done / Remaining Counters -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
-            <div class="text-xs text-zinc-400 font-medium">Total Solved questions</div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Total Solved questions</div>
             <div id="totalDoneCounter" class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono mt-0.5">0</div>
           </div>
-          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
-            <div class="text-xs text-zinc-400 font-medium">Total remaining questions</div>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Total remaining questions</div>
             <div id="totalRemainingCounter" class="text-2xl sm:text-3xl font-bold text-amber-400 font-mono mt-0.5">0</div>
           </div>
-          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
-            <div class="text-xs text-zinc-400 font-medium">Total Questions attempted</div>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Total Questions attempted</div>
             <div id="totalAttemptedCounter" class="text-2xl sm:text-3xl font-bold text-indigo-400 font-mono mt-0.5">0</div>
           </div>
-          <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col justify-center">
-            <div class="text-xs text-zinc-400 font-medium">Active Target</div>
-            <div id="activeTargetBadge" class="text-sm sm:text-base font-bold text-white truncate mt-0.5">None selected</div>
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col justify-center">
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium">Active Target</div>
+            <div id="activeTargetBadge" class="text-xs sm:text-base font-bold text-white truncate mt-0.5">None selected</div>
           </div>
         </div>
 
@@ -692,7 +699,7 @@
             <button
               id="switchPrevTargetBtn"
               type="button"
-              class="hidden px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-indigo-300 transition"
+              class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-indigo-300 transition"
             >
               ⇄ Switch to previous target
             </button>
@@ -700,14 +707,14 @@
           <div id="questionsTargetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- Interval Timer Card (2, 3, 5 min + 15s red reset flash + auto-restart) -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900 border border-zinc-800">
-          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-            <!-- Left side: Selectable Question Numbers Grid (3 rows visible, scrollable) -->
-            <div class="w-full sm:w-56 shrink-0 space-y-3">
-              <div id="questionNumbersGrid" class="grid grid-cols-5 gap-2 max-h-[124px] overflow-y-auto pr-1 select-none"></div>
+        <!-- Interval Timer Card (Mobile: Timer on top, Grid below | PC: Grid on left, Timer on right) -->
+        <div class="p-4 sm:p-6 md:p-8 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex flex-col-reverse md:flex-row items-stretch md:items-start gap-6">
+            <!-- Left side on PC / Bottom on Mobile: Selectable Question Numbers Grid -->
+            <div class="w-full md:w-60 shrink-0 space-y-3 pt-4 md:pt-0 border-t md:border-t-0 border-zinc-800">
+              <div id="questionNumbersGrid" class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-5 gap-2 max-h-[168px] md:max-h-[132px] overflow-y-auto pr-1 select-none"></div>
               <!-- Per-Question Options (Read-only Marked options + Correct/Incorrect) -->
-              <div id="questionOptionsPanel" class="hidden p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-2.5 text-left">
+              <div id="questionOptionsPanel" class="hidden p-3.5 sm:p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-2.5 text-left">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   Question <span id="optionsPanelQNum" class="text-white font-mono">1</span>
                 </div>
@@ -720,11 +727,11 @@
                 </div>
                 <!-- Correct / Incorrect status buttons -->
                 <div class="flex flex-col gap-1.5 pt-1 border-t border-zinc-800/80">
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" id="markCorrectBtn" class="w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95">
+                  <div class="grid grid-cols-2 gap-2 sm:gap-1.5">
+                    <button type="button" id="markCorrectBtn" class="w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95">
                       Correct
                     </button>
-                    <button type="button" id="markIncorrectBtn" class="w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95">
+                    <button type="button" id="markIncorrectBtn" class="w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95">
                       Incorrect
                     </button>
                   </div>
@@ -733,10 +740,10 @@
                 <div id="correctOptionsCol" class="hidden pt-1 border-t border-zinc-800/80 space-y-1.5">
                   <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-wide text-center leading-tight">correct option</div>
                   <div class="grid grid-cols-4 gap-1.5">
-                    <button type="button" data-qcorrect="A" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">A</button>
-                    <button type="button" data-qcorrect="B" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">B</button>
-                    <button type="button" data-qcorrect="C" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">C</button>
-                    <button type="button" data-qcorrect="D" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">D</button>
+                    <button type="button" data-qcorrect="A" class="q-correct-btn w-full py-2 md:py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">A</button>
+                    <button type="button" data-qcorrect="B" class="q-correct-btn w-full py-2 md:py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">B</button>
+                    <button type="button" data-qcorrect="C" class="q-correct-btn w-full py-2 md:py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">C</button>
+                    <button type="button" data-qcorrect="D" class="q-correct-btn w-full py-2 md:py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">D</button>
                   </div>
                   <div class="pt-1 space-y-1">
                     <label for="correctTypedAnswerInput" class="block text-[10px] font-semibold text-zinc-400 text-center">type the integer answer</label>
@@ -745,15 +752,15 @@
                       type="text"
                       autocomplete="off"
                       placeholder="Integer answer..."
-                      class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-xs text-center focus:outline-none focus:border-emerald-500"
+                      class="w-full px-2.5 py-2 md:py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-base md:text-xs text-center focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right side: Question Number + Timer Display + Presets + Controls -->
-            <div class="flex-1 text-center space-y-5 w-full">
+            <!-- Right side on PC / Top on Mobile: Question Number + Timer Display + Presets + Controls -->
+            <div class="flex-1 text-center space-y-4 sm:space-y-5 w-full">
               <div class="flex flex-col items-center justify-center gap-1">
                 <div id="intervalStatusBadge" class="hidden"></div>
                 <div class="flex items-center justify-center gap-2">
@@ -766,26 +773,26 @@
                 03:00
               </div>
               <!-- Preset Intervals: 2, 3, 5 min -->
-              <div class="flex items-center justify-center gap-2.5 flex-wrap">
-                <button type="button" data-interval-sec="120" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">2 min</button>
-                <button type="button" data-interval-sec="180" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">3 min</button>
-                <button type="button" data-interval-sec="300" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">5 min</button>
+              <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                <button type="button" data-interval-sec="120" class="interval-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">2 min</button>
+                <button type="button" data-interval-sec="180" class="interval-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">3 min</button>
+                <button type="button" data-interval-sec="300" class="interval-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">5 min</button>
               </div>
               <!-- Custom Question Time Limit -->
               <div class="flex items-center justify-center gap-2 flex-wrap text-xs">
                 <span class="text-zinc-400 font-medium">Custom:</span>
-                <input id="intervalCustomMinInput" type="number" min="0" max="120" placeholder="min" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
+                <input id="intervalCustomMinInput" type="number" min="0" max="120" placeholder="min" class="w-16 px-2.5 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500" />
                 <span class="text-zinc-500">:</span>
-                <input id="intervalCustomSecInput" type="number" min="0" max="59" placeholder="sec" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
-                <button id="intervalCustomSetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-600/30 border border-zinc-700 hover:border-indigo-500/50 text-zinc-200 font-semibold transition active:scale-95">Set</button>
+                <input id="intervalCustomSecInput" type="number" min="0" max="59" placeholder="sec" class="w-16 px-2.5 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500" />
+                <button id="intervalCustomSetBtn" type="button" class="px-3.5 py-2 sm:py-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-600/30 border border-zinc-700 hover:border-indigo-500/50 text-zinc-200 font-semibold transition active:scale-95">Set</button>
               </div>
 
               <!-- Controls -->
               <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
-                <button id="intervalStartBtn" type="button" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95">
+                <button id="intervalStartBtn" type="button" class="flex-1 sm:flex-none px-6 py-3 sm:py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95">
                   Play
                 </button>
-                <button id="intervalStopBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 transition active:scale-95">
+                <button id="intervalStopBtn" type="button" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 rounded-xl text-sm font-bold bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 transition active:scale-95">
                   Stop
                 </button>
               </div>
@@ -794,24 +801,24 @@
         </div>
 
         <!-- Question-Count Adjustment Panel (Shown when Stop is clicked) -->
-        <div id="adjustCountPanel" class="hidden p-5 rounded-2xl bg-zinc-900/95 border border-amber-500/40 space-y-4">
+        <div id="adjustCountPanel" class="hidden p-4 sm:p-5 rounded-2xl bg-zinc-900/95 border border-amber-500/40 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h4 class="text-sm font-bold text-amber-300">Write the number of questions you were able to solve</h4>
               <p id="adjustTargetName" class="text-xs text-zinc-400">Update solved questions for active target</p>
             </div>
-            <button id="closeAdjustBtn" type="button" class="text-xs text-zinc-400 hover:text-white px-2 py-1">Close</button>
+            <button id="closeAdjustBtn" type="button" class="text-xs text-zinc-400 hover:text-white px-2.5 py-1.5">Close</button>
           </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="adjustMinusBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">−1</button>
-            <input id="adjustExactInput" type="number" min="0" class="w-24 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-center font-mono text-white text-sm" />
-            <button id="adjustPlusBtn" type="button" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">+1</button>
-            <button id="adjustSaveBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">Save Count</button>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <button id="adjustMinusBtn" type="button" class="px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">−1</button>
+            <input id="adjustExactInput" type="number" min="0" class="w-24 px-3 py-2.5 sm:py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-center font-mono text-white text-base sm:text-sm" />
+            <button id="adjustPlusBtn" type="button" class="px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">+1</button>
+            <button id="adjustSaveBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">Save Count</button>
           </div>
         </div>
 
         <!-- HONESTY LOCK / PROMPT -->
-        <div id="honestyPanel" class="hidden p-5 sm:p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4">
+        <div id="honestyPanel" class="hidden p-4 sm:p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h3 class="text-sm font-bold text-zinc-100 uppercase tracking-wider">Target Completed?</h3>
             <span class="text-xs text-zinc-500">Type exact sentence & press Enter</span>
@@ -826,7 +833,7 @@
             type="text"
             autocomplete="off"
             spellcheck="false"
-            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:outline-none font-mono text-sm text-white"
+            class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:border-emerald-500 focus:outline-none font-mono text-base sm:text-sm text-white"
           />
         </div>
       </div>
@@ -1190,7 +1197,7 @@
 
           // Right action buttons: inline Rename + Delete session
           const actionsWrap = document.createElement('div');
-          actionsWrap.className = 'flex items-center gap-2 shrink-0';
+          actionsWrap.className = 'grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto';
 
           const renameBtn = document.createElement('button');
           renameBtn.type = 'button';
@@ -1293,13 +1300,13 @@
                   type="text"
                   data-target-name="${target.id}"
                   value="${escapeAttr(target.name)}"
-                  class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-zinc-100 text-sm focus:outline-none focus:border-indigo-500"
+                  class="flex-1 min-w-0 px-3 py-2.5 sm:py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-zinc-100 text-base sm:text-sm focus:outline-none focus:border-indigo-500"
                 />
                 <button
                   type="button"
                   data-clear-target="${target.id}"
                   title="Clear target text"
-                  class="shrink-0 px-2.5 py-2 rounded-xl bg-zinc-800 hover:bg-rose-600/30 border border-zinc-700 hover:border-rose-500/40 text-zinc-300 hover:text-rose-200 text-xs font-semibold transition active:scale-95"
+                  class="shrink-0 px-3 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-rose-600/30 border border-zinc-700 hover:border-rose-500/40 text-zinc-300 hover:text-rose-200 text-xs font-semibold transition active:scale-95"
                 >
                   Clear
                 </button>
@@ -1314,7 +1321,7 @@
                   max="500"
                   data-target-total="${target.id}"
                   value="${target.total}"
-                  class="w-20 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-xs text-zinc-100 focus:outline-none focus:border-indigo-500"
+                  class="w-20 px-2.5 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
@@ -1642,7 +1649,7 @@
               colorClass = 'bg-cyan-600/25 border-cyan-400 text-cyan-100 ring-2 ring-cyan-400/50';
             }
 
-            cell.className = `relative py-1.5 rounded-lg font-mono text-xs sm:text-sm font-bold text-center border transition-all duration-300 cursor-pointer active:scale-95 ${colorClass}`;
+            cell.className = `relative py-2.5 md:py-1.5 rounded-lg font-mono text-xs sm:text-sm font-bold text-center border transition-all duration-300 cursor-pointer active:scale-95 ${colorClass}`;
             cell.textContent = q;
             if (status === 'correct') {
               const star = document.createElement('span');
@@ -1722,8 +1729,13 @@
             const incorrectBtn = document.getElementById('markIncorrectBtn');
             if (correctBtn) {
               correctBtn.className = meta.status === 'correct'
-                ? 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-emerald-400 bg-emerald-600 text-white shadow transition active:scale-95'
-                : 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95';
+                ? 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-emerald-400 bg-emerald-600 text-white shadow transition active:scale-95'
+                : 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95';
+            }
+            if (incorrectBtn) {
+              incorrectBtn.className = meta.status === 'incorrect'
+                ? 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-rose-400 bg-rose-600 text-white shadow transition active:scale-95'
+                : 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95';
             }
             if (incorrectBtn) {
               incorrectBtn.className = meta.status === 'incorrect'
