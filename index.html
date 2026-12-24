@@ -54,6 +54,114 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #52525b;
     }
+
+    /* Light Mode Theme Overrides */
+    html.light body {
+      background-color: #f4f4f5;
+      color: #18181b;
+    }
+    html.light header {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: #e4e4e7 !important;
+    }
+    html.light .bg-zinc-900,
+    html.light .bg-zinc-900\/90,
+    html.light .bg-zinc-900\/95,
+    html.light .bg-zinc-900\/60 {
+      background-color: #ffffff !important;
+    }
+    html.light .bg-zinc-950,
+    html.light .bg-zinc-950\/90,
+    html.light .bg-zinc-950\/80,
+    html.light .bg-zinc-950\/60,
+    html.light .bg-zinc-950\/50 {
+      background-color: #f4f4f5 !important;
+    }
+    html.light .bg-zinc-800,
+    html.light .bg-zinc-800\/70 {
+      background-color: #e4e4e7 !important;
+    }
+    html.light .hover\:bg-zinc-800:hover,
+    html.light .hover\:bg-zinc-800\/90:hover,
+    html.light .hover\:bg-zinc-700:hover {
+      background-color: #d4d4d8 !important;
+    }
+    html.light .border-zinc-800,
+    html.light .border-zinc-800\/80,
+    html.light .border-zinc-800\/70 {
+      border-color: #e4e4e7 !important;
+    }
+    html.light .border-zinc-700 {
+      border-color: #d4d4d8 !important;
+    }
+    html.light .text-white {
+      color: #09090b !important;
+    }
+    html.light .text-zinc-100,
+    html.light .text-zinc-200 {
+      color: #18181b !important;
+    }
+    html.light .text-zinc-300 {
+      color: #3f3f46 !important;
+    }
+    html.light .text-zinc-400 {
+      color: #52525b !important;
+    }
+    html.light .text-zinc-500 {
+      color: #71717a !important;
+    }
+    html.light .text-indigo-300,
+    html.light .text-indigo-400 {
+      color: #4f46e5 !important;
+    }
+    html.light .text-emerald-300,
+    html.light .text-emerald-400 {
+      color: #059669 !important;
+    }
+    html.light .text-amber-300,
+    html.light .text-amber-400 {
+      color: #b45309 !important;
+    }
+    html.light .text-amber-100 {
+      color: #78350f !important;
+    }
+    html.light .text-rose-300,
+    html.light .text-rose-200 {
+      color: #e11d48 !important;
+    }
+    html.light .text-cyan-100 {
+      color: #0e7490 !important;
+    }
+    html.light .text-indigo-100 {
+      color: #3730a3 !important;
+    }
+    html.light .bg-indigo-950\/30 {
+      background-color: #eef2ff !important;
+    }
+    /* Preserve crisp white text on solid colored buttons and alert overlays */
+    html.light .bg-indigo-600,
+    html.light .bg-indigo-600 .text-white,
+    html.light .bg-indigo-600.text-white,
+    html.light .bg-emerald-600,
+    html.light .bg-emerald-600.text-white,
+    html.light .bg-rose-600,
+    html.light .bg-rose-600.text-white,
+    html.light #blueAlertOverlay .text-white {
+      color: #ffffff !important;
+    }
+    html.light .bg-indigo-600 .text-indigo-100\/80 {
+      color: rgba(224, 231, 255, 0.92) !important;
+    }
+    html.light .bg-amber-400,
+    html.light .bg-amber-500.text-zinc-950 {
+      color: #09090b !important;
+    }
+    html.light ::-webkit-scrollbar-track {
+      background: #e4e4e7;
+    }
+    html.light ::-webkit-scrollbar-thumb {
+      background: #a1a1aa;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/40 selection:text-white">
@@ -85,11 +193,20 @@
       </div>
 
       <!-- Global UNDO & REDO Controls -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap justify-end">
+        <button
+          id="whyUseThisBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400/50 shadow transition active:scale-95"
+          title="Why use Study?"
+        >
+          <span>WHY USE THIS?</span>
+        </button>
+
         <button
           id="howToUseBtn"
           type="button"
-          class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-zinc-950 border border-amber-300/60 shadow transition active:scale-95"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-zinc-950 border border-amber-300/60 shadow transition active:scale-95"
           title="How to use this timer"
         >
           <span>HOW TO USE</span>
@@ -128,9 +245,9 @@
   <!-- HOW TO USE Modal -->
   <div
     id="howToUseModal"
-    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
   >
-    <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-amber-400/40 shadow-2xl p-6 space-y-4">
+    <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-amber-400/40 shadow-2xl p-6 space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <h3 class="text-base font-extrabold text-amber-300 tracking-wide uppercase">How To Use</h3>
         <button
@@ -142,13 +259,15 @@
         </button>
       </div>
       <ul class="space-y-2 text-xs sm:text-sm text-zinc-200 list-disc pl-5 leading-relaxed">
-        <li><strong class="text-white">Theory Mode:</strong> Pick 10/15/30 min or set a custom time. When finished, a 7-second blue alert reminds you to do questions too.</li>
-        <li><strong class="text-white">Questions Mode:</strong> Select a target box first, choose an interval (2/3/5 min or custom), and press <strong class="text-white">Play</strong>.</li>
-        <li><strong class="text-white">Red Alert Screen:</strong> When the interval ends, a 10-second red screen pops up, logs an attempt, and restarts automatically.</li>
+        <li><strong class="text-white">Setup &amp; Sessions:</strong> Start a new session, add Physics, Chemistry, or Maths targets with question counts, or load your last 5 records in <strong class="text-white">Your old sessions</strong>.</li>
+        <li><strong class="text-white">Theory Mode:</strong> Pick 10/15/30 min or set a custom time. When finished, a 7-second blue alert reminds you to switch to questions.</li>
+        <li><strong class="text-white">Questions Timer:</strong> Select a target box, set your per-question interval (2/3/5 min or custom), and press <strong class="text-white">Play</strong>. Stop the timer before switching targets.</li>
+        <li><strong class="text-white">Answer Popup:</strong> When time ends, mark <strong class="text-white">A/B/C/D</strong> or type an integer answer (selecting an option locks the integer field). You can take <strong class="text-white">extra time once</strong> per question.</li>
+        <li><strong class="text-white">Skip or Save &amp; Next:</strong> Click <strong class="text-white">skip for now</strong> (only when blank) to highlight the question yellow, or <strong class="text-white">Save &amp; Next Question →</strong> to turn it green and auto-start the next question. The timer stops automatically after the last question.</li>
+        <li><strong class="text-white">Reviewing (Left Panel):</strong> Click any question number to see your <strong class="text-white">Marked Answer</strong>, then mark it <strong class="text-white">Correct</strong> (golden ★) or <strong class="text-white">Incorrect</strong> (red −, with fields to log the correct option/integer). Works only after an answer is marked.</li>
         <li class="bg-amber-400/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 -ml-2.5 text-amber-100"><strong class="text-amber-300">Stop &amp; Update:</strong> Press <strong class="text-white">Stop</strong> to enter the exact number of questions you solved and update your target bar.</li>
-        <li><strong class="text-white">Target Lock:</strong> You cannot switch targets while the timer is running—stop it first to switch safely.</li>
-        <li class="bg-amber-400/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 -ml-2.5 text-amber-100"><strong class="text-amber-300">Target Completed?:</strong> Type the exact honesty sentence and press <strong class="text-white">Enter</strong> to mark a target done.</li>
-        <li><strong class="text-white">UNDO / REDO:</strong> Use the top buttons anytime to undo or redo changes, renames, or session switches.</li>
+        <li class="bg-amber-400/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 -ml-2.5 text-amber-100"><strong class="text-amber-300">Target Completed?:</strong> Type the exact honesty sentence and press <strong class="text-white">Enter</strong>. All yellow <strong class="text-white">skip for now</strong> questions must be finished first (incorrect ones won't block you).</li>
+        <li><strong class="text-white">UNDO / REDO &amp; Theme:</strong> Use top-bar <strong class="text-white">UNDO / REDO</strong> anytime, and toggle <strong class="text-white">Light / Dark Mode</strong> from the Home screen.</li>
       </ul>
       <div class="pt-3 border-t border-zinc-800 text-right text-xs font-semibold text-amber-300/90">
         Made by Piyush~
@@ -156,20 +275,133 @@
     </div>
   </div>
 
-  <!-- Full-Screen Red Alert Overlay (10s countdown after interval ends) -->
+  <!-- WHY USE THIS? Modal -->
+  <div
+    id="whyUseThisModal"
+    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-indigo-500/40 shadow-2xl p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <h3 class="text-base font-extrabold text-indigo-400 tracking-wide uppercase">Why Use This?</h3>
+        <button
+          id="closeWhyUseThisBtn"
+          type="button"
+          class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
+        >
+          Close
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+        Built by <strong class="text-white">Piyush</strong> for serious, distraction-free study—this workspace turns daily study goals into real exam-paced execution instead of passive reading.
+      </p>
+      <ul class="space-y-2 text-xs sm:text-sm text-zinc-200 list-disc pl-5 leading-relaxed">
+        <li><strong class="text-white">Real Exam Time Pressure:</strong> Per-question interval timers with a strict one-time extra time limit stop you from getting stuck for 20 minutes on a single question.</li>
+        <li><strong class="text-white">Honesty-Locked Discipline:</strong> You can't casually check off a target—skipped questions must be completed and you confirm your effort with an honesty pledge.</li>
+        <li><strong class="text-white">Smart Mistake Tracking:</strong> Instantly spot <strong class="text-white">Answered</strong>, <strong class="text-white">Skipped</strong>, <strong class="text-white">Correct (★)</strong>, and <strong class="text-white">Incorrect (−)</strong> questions—and record the right answers for faster revision.</li>
+        <li><strong class="text-white">Theory vs. Practice Balance:</strong> The Theory timer's blue reminder keeps you from over-reading notes when you should be solving problems.</li>
+        <li><strong class="text-white">100% Private &amp; Instant:</strong> No logins, no clutter, no tracking—every session and weekly stat stays saved locally on your own device.</li>
+      </ul>
+      <div class="pt-3 border-t border-zinc-800 text-right text-xs font-semibold text-indigo-400">
+        Built for focused study by Piyush~
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Question Answer / Extra Time Screen (shown when interval ends) -->
   <div
     id="redAlertOverlay"
-    class="hidden fixed inset-0 z-[100] bg-red-600 flex flex-col items-center justify-center p-6 text-center select-none"
+    class="hidden fixed inset-0 z-[100] bg-red-600 flex flex-col items-center justify-center p-6 text-center select-none overflow-y-auto"
   >
-    <div class="max-w-3xl space-y-6">
-      <div id="redAlertMessage" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white drop-shadow leading-tight">
-        You have attempted the question for 3 min now start the next question
+    <div class="w-full max-w-xl rounded-3xl bg-zinc-900 border border-zinc-800 shadow-2xl p-6 sm:p-8 space-y-6">
+      <!-- Hidden legacy elements kept to avoid null refs -->
+      <div id="redAlertMessage" class="hidden"></div>
+      <div id="redAlertAttempted" class="hidden"></div>
+      <div id="redAlertCountdown" class="hidden"></div>
+
+      <div class="space-y-1.5">
+        <div id="redAlertTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Mark the answer for question 1
+        </div>
+        <div id="redAlertSubtitle" class="text-xs sm:text-sm font-medium text-zinc-400">
+          Select option(s) below or type your numerical answer
+        </div>
       </div>
-      <div id="redAlertAttempted" class="text-xl sm:text-2xl font-bold text-red-100 font-mono">
-        no. of questions attempted = 0
+
+      <!-- A B C D Options -->
+      <div class="grid grid-cols-4 gap-3">
+        <button type="button" data-modal-qopt="A" class="modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95">A</button>
+        <button type="button" data-modal-qopt="B" class="modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95">B</button>
+        <button type="button" data-modal-qopt="C" class="modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95">C</button>
+        <button type="button" data-modal-qopt="D" class="modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95">D</button>
       </div>
-      <div id="redAlertCountdown" class="font-mono text-7xl sm:text-9xl font-bold text-white drop-shadow-md">
-        10
+
+      <!-- No options? Type your answer -->
+      <div class="space-y-2 text-left">
+        <label for="modalTypedAnswerInput" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+          no options? type your answer
+        </label>
+        <input
+          id="modalTypedAnswerInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Type answer here..."
+          class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500"
+        />
+      </div>
+
+      <!-- Need extra time? (one-time per question) -->
+      <div id="redAlertExtraTimeSection" class="pt-2 border-t border-zinc-800 space-y-3">
+        <div id="redAlertExtraTimePrompt" class="text-sm sm:text-base font-bold text-amber-300">
+          need extra time?
+        </div>
+        <div class="flex items-center justify-center gap-2.5 flex-wrap">
+          <button
+            type="button"
+            data-extra-sec="10"
+            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+          >
+            10 second
+          </button>
+          <button
+            type="button"
+            data-extra-sec="120"
+            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+          >
+            2 minute
+          </button>
+          <button
+            type="button"
+            data-extra-sec="180"
+            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+          >
+            3 minute
+          </button>
+          <button
+            type="button"
+            data-extra-sec="300"
+            class="red-extra-time-btn px-4 py-2 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 text-zinc-100 font-bold text-xs sm:text-sm transition active:scale-95"
+          >
+            5 minute
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Actions: Mark for later review (yellow) + Done / Next -->
+      <div class="pt-3 border-t border-zinc-800 flex flex-col sm:flex-row items-center gap-3">
+        <button
+          id="modalMarkReviewBtn"
+          type="button"
+          class="w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 transition active:scale-95"
+        >
+          skip for now
+        </button>
+        <button
+          id="modalNextQuestionBtn"
+          type="button"
+          class="w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition active:scale-95"
+        >
+          Save &amp; Next Question →
+        </button>
       </div>
     </div>
   </div>
@@ -241,6 +473,27 @@
             <div class="text-xl font-bold text-zinc-100">Your old sessions</div>
             <div id="homeOldSessionsCount" class="text-xs text-zinc-400 mt-1">View last 5 saved records</div>
           </div>
+        </button>
+      </div>
+
+      <!-- Home Screen Light / Dark Mode Switch -->
+      <div class="flex items-center justify-center pt-2">
+        <button
+          id="homeThemeToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-xs sm:text-sm font-semibold text-zinc-200 shadow-md transition active:scale-95"
+          title="Switch between Light and Dark Mode"
+        >
+          <span id="homeThemeIcon" class="flex items-center justify-center w-6 h-6 rounded-lg bg-amber-400/20 text-amber-300">
+            <!-- Sun Icon (shown in Dark mode to switch to Light mode) -->
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+          </span>
+          <span id="homeThemeLabel">Switch to Light Mode</span>
+          <span id="homeThemePill" class="w-9 h-5 rounded-full bg-zinc-800 border border-zinc-700 p-0.5 flex items-center transition-all">
+            <span id="homeThemeDot" class="w-3.5 h-3.5 rounded-full bg-indigo-400 transition-transform translate-x-0"></span>
+          </span>
         </button>
       </div>
     </section>
@@ -448,39 +701,95 @@
         </div>
 
         <!-- Interval Timer Card (2, 3, 5 min + 15s red reset flash + auto-restart) -->
-        <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900 border border-zinc-800 text-center space-y-5">
-          <div class="flex items-center justify-center gap-2">
-            <span id="intervalStatusBadge" class="text-xs font-semibold uppercase tracking-widest text-indigo-400">
-              Question Interval Timer
-            </span>
-          </div>
+        <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <!-- Left side: Selectable Question Numbers Grid (3 rows visible, scrollable) -->
+            <div class="w-full sm:w-56 shrink-0 space-y-3">
+              <div id="questionNumbersGrid" class="grid grid-cols-5 gap-2 max-h-[124px] overflow-y-auto pr-1 select-none"></div>
+              <!-- Per-Question Options (Read-only Marked options + Correct/Incorrect) -->
+              <div id="questionOptionsPanel" class="hidden p-3 rounded-xl bg-zinc-950/80 border border-zinc-800 space-y-2.5 text-left">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  Question <span id="optionsPanelQNum" class="text-white font-mono">1</span>
+                </div>
+                <!-- Read-only Marked Answer display -->
+                <div class="space-y-1">
+                  <div class="text-[11px] font-bold text-zinc-400">Marked Answer</div>
+                  <div id="markedOptionsDisplay" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs font-bold text-indigo-300 min-h-[28px] break-words">
+                    None
+                  </div>
+                </div>
+                <!-- Correct / Incorrect status buttons -->
+                <div class="flex flex-col gap-1.5 pt-1 border-t border-zinc-800/80">
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" id="markCorrectBtn" class="w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95">
+                      Correct
+                    </button>
+                    <button type="button" id="markIncorrectBtn" class="w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95">
+                      Incorrect
+                    </button>
+                  </div>
+                </div>
+                <!-- Selectable Correct Options (only shown when Incorrect) -->
+                <div id="correctOptionsCol" class="hidden pt-1 border-t border-zinc-800/80 space-y-1.5">
+                  <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-wide text-center leading-tight">correct option</div>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <button type="button" data-qcorrect="A" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">A</button>
+                    <button type="button" data-qcorrect="B" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">B</button>
+                    <button type="button" data-qcorrect="C" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">C</button>
+                    <button type="button" data-qcorrect="D" class="q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">D</button>
+                  </div>
+                  <div class="pt-1 space-y-1">
+                    <label for="correctTypedAnswerInput" class="block text-[10px] font-semibold text-zinc-400 text-center">type the integer answer</label>
+                    <input
+                      id="correctTypedAnswerInput"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="Integer answer..."
+                      class="w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-xs text-center focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          <div id="intervalTimerDisplay" class="font-mono text-5xl sm:text-7xl font-bold tracking-tight text-white">
-            03:00
-          </div>
-          <!-- Preset Intervals: 2, 3, 5 min -->
-          <div class="flex items-center justify-center gap-2.5 flex-wrap">
-            <button type="button" data-interval-sec="120" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">2 min</button>
-            <button type="button" data-interval-sec="180" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">3 min</button>
-            <button type="button" data-interval-sec="300" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">5 min</button>
-          </div>
-          <!-- Custom Question Time Limit -->
-          <div class="flex items-center justify-center gap-2 flex-wrap text-xs">
-            <span class="text-zinc-400 font-medium">Custom:</span>
-            <input id="intervalCustomMinInput" type="number" min="0" max="120" placeholder="min" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
-            <span class="text-zinc-500">:</span>
-            <input id="intervalCustomSecInput" type="number" min="0" max="59" placeholder="sec" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
-            <button id="intervalCustomSetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-600/30 border border-zinc-700 hover:border-indigo-500/50 text-zinc-200 font-semibold transition active:scale-95">Set</button>
-          </div>
+            <!-- Right side: Question Number + Timer Display + Presets + Controls -->
+            <div class="flex-1 text-center space-y-5 w-full">
+              <div class="flex flex-col items-center justify-center gap-1">
+                <div id="intervalStatusBadge" class="hidden"></div>
+                <div class="flex items-center justify-center gap-2">
+                  <span id="currentQuestionNumberDisplay" class="font-mono text-2xl sm:text-3xl font-extrabold text-indigo-400">1</span>
+                  <span id="extraTimeIndicator" class="hidden text-xs font-semibold uppercase tracking-wider text-amber-400">extra time...</span>
+                </div>
+              </div>
 
-          <!-- Controls -->
-          <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
-            <button id="intervalStartBtn" type="button" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95">
-              Play
-            </button>
-            <button id="intervalStopBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 transition active:scale-95">
-              Stop
-            </button>
+              <div id="intervalTimerDisplay" class="font-mono text-5xl sm:text-7xl font-bold tracking-tight text-white">
+                03:00
+              </div>
+              <!-- Preset Intervals: 2, 3, 5 min -->
+              <div class="flex items-center justify-center gap-2.5 flex-wrap">
+                <button type="button" data-interval-sec="120" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">2 min</button>
+                <button type="button" data-interval-sec="180" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">3 min</button>
+                <button type="button" data-interval-sec="300" class="interval-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">5 min</button>
+              </div>
+              <!-- Custom Question Time Limit -->
+              <div class="flex items-center justify-center gap-2 flex-wrap text-xs">
+                <span class="text-zinc-400 font-medium">Custom:</span>
+                <input id="intervalCustomMinInput" type="number" min="0" max="120" placeholder="min" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
+                <span class="text-zinc-500">:</span>
+                <input id="intervalCustomSecInput" type="number" min="0" max="59" placeholder="sec" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
+                <button id="intervalCustomSetBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-600/30 border border-zinc-700 hover:border-indigo-500/50 text-zinc-200 font-semibold transition active:scale-95">Set</button>
+              </div>
+
+              <!-- Controls -->
+              <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
+                <button id="intervalStartBtn" type="button" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95">
+                  Play
+                </button>
+                <button id="intervalStopBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 transition active:scale-95">
+                  Stop
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -616,6 +925,10 @@
       let intervalRunning = false;
       let isRedFlashPhase = false;
       let redFlashRemainingSec = 0;
+      let isExtraTime = false;
+      let extraTimeUsedForCurrentQ = false;
+      let currentQuestionNumber = 1;
+      let timerQuestionNumber = 1;
       let blueAlertTimerId = null;
       let blueAlertRemainingSec = 0;
 
@@ -707,7 +1020,7 @@
       }
 
       // Toast notification helper
-      function showToast(msg) {
+      function showToast(msg, duration = 1800) {
         const container = document.getElementById('toastContainer');
         const el = document.createElement('div');
         el.className = 'px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-100 shadow-lg transition-opacity duration-300';
@@ -716,7 +1029,7 @@
         setTimeout(() => {
           el.style.opacity = '0';
           setTimeout(() => el.remove(), 300);
-        }, 1600);
+        }, duration);
       }
 
       // Format seconds to MM:SS
@@ -738,6 +1051,8 @@
         intervalRunning = false;
         isRedFlashPhase = false;
         redFlashRemainingSec = 0;
+        isExtraTime = false;
+        extraTimeUsedForCurrentQ = false;
         document.body.classList.remove('flash-reset');
         document.getElementById('redAlertOverlay')?.classList.add('hidden');
 
@@ -796,15 +1111,12 @@
         const currentSess = getCurrentSession();
         const headerLabelEl = document.getElementById('headerScreenLabel');
         const headerRenameBtn = document.getElementById('headerRenameBtn');
-        const howToUseBtn = document.getElementById('howToUseBtn');
         if (state.screen === 'exec' && currentSess) {
           headerLabelEl.textContent = `${getSessionDisplayName(currentSess)} • ${state.execMode === 'theory' ? 'Theory' : 'Questions'}`;
           headerRenameBtn.classList.remove('hidden');
-          howToUseBtn?.classList.remove('hidden');
         } else {
           headerLabelEl.textContent = labelMap[state.screen] || 'Home';
           headerRenameBtn.classList.add('hidden');
-          howToUseBtn?.classList.add('hidden');
         }
 
         const countEl = document.getElementById('homeOldSessionsCount');
@@ -1279,9 +1591,149 @@
           ? formatMMSS(redFlashRemainingSec)
           : formatMMSS(intervalRemainingSec);
 
-        document.getElementById('intervalStatusBadge').textContent = isRedFlashPhase
-          ? 'enough already start the next question'
-          : 'Question Interval Timer';
+        // Render non-selectable 5-per-row question numbers grid
+        const qGrid = document.getElementById('questionNumbersGrid');
+        const totalQuestionsForGrid = activeTarget ? Math.max(1, activeTarget.total || 1) : 0;
+        if (totalQuestionsForGrid > 0) {
+          if (currentQuestionNumber < 1) currentQuestionNumber = 1;
+          if (currentQuestionNumber > totalQuestionsForGrid) currentQuestionNumber = totalQuestionsForGrid;
+        } else {
+          currentQuestionNumber = 1;
+        }
+
+        const qNumDisplay = document.getElementById('currentQuestionNumberDisplay');
+        if (qNumDisplay) qNumDisplay.textContent = currentQuestionNumber;
+
+        const extraInd = document.getElementById('extraTimeIndicator');
+        if (extraInd) {
+          if (isExtraTime) extraInd.classList.remove('hidden');
+          else extraInd.classList.add('hidden');
+        }
+
+        if (qGrid) {
+          qGrid.innerHTML = '';
+          const qMetaMap = (activeTarget && activeTarget.qMeta) ? activeTarget.qMeta : {};
+          for (let q = 1; q <= totalQuestionsForGrid; q++) {
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            const isSelected = q === currentQuestionNumber;
+            const isTimerQ = intervalRunning && q === timerQuestionNumber;
+            const meta = qMetaMap[q] || {};
+            const status = meta.status || null; // 'answered' | 'correct' | 'incorrect' | 'review' | null
+
+            let colorClass = 'bg-zinc-950 border-zinc-800 text-zinc-500 hover:border-zinc-600 hover:text-zinc-200';
+            if (status === 'correct' || status === 'answered') {
+              colorClass = (isSelected || isTimerQ)
+                ? 'bg-emerald-600/35 border-emerald-400 text-emerald-100 ring-2 ring-emerald-400/60'
+                : 'bg-emerald-600/20 border-emerald-500/60 text-emerald-300';
+            } else if (status === 'incorrect') {
+              colorClass = (isSelected || isTimerQ)
+                ? 'bg-rose-600/35 border-rose-400 text-rose-100 ring-2 ring-rose-400/60'
+                : 'bg-rose-600/20 border-rose-500/60 text-rose-300';
+            } else if (status === 'review') {
+              colorClass = (isSelected || isTimerQ)
+                ? 'bg-amber-500/35 border-amber-400 text-amber-100 ring-2 ring-amber-400/60'
+                : 'bg-amber-500/20 border-amber-500/60 text-amber-300';
+            } else if (isSelected && isTimerQ) {
+              colorClass = 'bg-indigo-600/35 border-indigo-400 text-white shadow-lg shadow-indigo-500/50 ring-2 ring-indigo-400/70 animate-pulse';
+            } else if (isTimerQ) {
+              colorClass = 'bg-indigo-600/30 border-indigo-400 text-indigo-100 shadow-lg shadow-indigo-500/40 ring-2 ring-indigo-400/60 animate-pulse';
+            } else if (isSelected) {
+              colorClass = 'bg-cyan-600/25 border-cyan-400 text-cyan-100 ring-2 ring-cyan-400/50';
+            }
+
+            cell.className = `relative py-1.5 rounded-lg font-mono text-xs sm:text-sm font-bold text-center border transition-all duration-300 cursor-pointer active:scale-95 ${colorClass}`;
+            cell.textContent = q;
+            if (status === 'correct') {
+              const star = document.createElement('span');
+              star.className = 'absolute -top-1 -left-1 text-[10px] leading-none text-amber-400 drop-shadow pointer-events-none';
+              star.textContent = '★';
+              cell.appendChild(star);
+            } else if (status === 'incorrect') {
+              const minus = document.createElement('span');
+              minus.className = 'absolute -top-1 -left-1 text-[11px] font-black leading-none text-rose-400 drop-shadow pointer-events-none';
+              minus.textContent = '−';
+              cell.appendChild(minus);
+            }
+            cell.addEventListener('click', () => {
+              currentQuestionNumber = q;
+              if (!intervalRunning) {
+                timerQuestionNumber = q;
+                isExtraTime = false;
+                extraTimeUsedForCurrentQ = false;
+              }
+              renderQuestionsPanel();
+            });
+            qGrid.appendChild(cell);
+          }
+        }
+
+        // Render Per-Question Options Panel (A B C D + Status buttons)
+        const optPanel = document.getElementById('questionOptionsPanel');
+        const optQNum = document.getElementById('optionsPanelQNum');
+        if (optPanel) {
+          if (activeTarget && totalQuestionsForGrid > 0) {
+            optPanel.classList.remove('hidden');
+            if (optQNum) optQNum.textContent = currentQuestionNumber;
+            const meta = (activeTarget.qMeta && activeTarget.qMeta[currentQuestionNumber]) || { options: [], typedAnswer: '', status: null };
+            const selectedOpts = Array.isArray(meta.options) ? meta.options : [];
+            const markedDisplay = document.getElementById('markedOptionsDisplay');
+            if (markedDisplay) {
+              if (selectedOpts.length > 0) {
+                markedDisplay.textContent = selectedOpts.join(' ');
+                markedDisplay.className = 'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs font-bold text-indigo-300 min-h-[28px] break-words';
+              } else if (meta.typedAnswer && meta.typedAnswer.trim()) {
+                markedDisplay.textContent = meta.typedAnswer.trim();
+                markedDisplay.className = 'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs font-bold text-amber-300 min-h-[28px] break-words';
+              } else {
+                markedDisplay.textContent = 'None';
+                markedDisplay.className = 'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs font-medium text-zinc-500 min-h-[28px] break-words';
+              }
+            }
+            const correctCol = document.getElementById('correctOptionsCol');
+            const correctOpts = Array.isArray(meta.correctOptions) ? meta.correctOptions : [];
+            const correctTypedInp = document.getElementById('correctTypedAnswerInput');
+            if (correctCol) {
+              if (meta.status === 'incorrect') {
+                correctCol.classList.remove('hidden');
+                correctCol.querySelectorAll('.q-correct-btn').forEach((btn) => {
+                  const opt = btn.getAttribute('data-qcorrect');
+                  const active = correctOpts.includes(opt);
+                  btn.className = `q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border transition active:scale-95 ${
+                    active
+                      ? 'border-emerald-400 bg-emerald-600/35 text-emerald-100 shadow-sm'
+                      : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60'
+                  }`;
+                });
+                if (correctTypedInp) {
+                  const hasCorrectOpts = correctOpts.length > 0;
+                  correctTypedInp.value = hasCorrectOpts ? '' : (meta.correctTypedAnswer || '');
+                  correctTypedInp.disabled = hasCorrectOpts;
+                  correctTypedInp.placeholder = hasCorrectOpts ? 'Option selected' : 'Integer answer...';
+                  correctTypedInp.className = hasCorrectOpts
+                    ? 'w-full px-2.5 py-1.5 rounded-lg bg-zinc-950/50 border border-zinc-800 text-zinc-500 font-mono text-xs text-center cursor-not-allowed opacity-60'
+                    : 'w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-xs text-center focus:outline-none focus:border-emerald-500';
+                }
+              } else {
+                correctCol.classList.add('hidden');
+              }
+            }
+            const correctBtn = document.getElementById('markCorrectBtn');
+            const incorrectBtn = document.getElementById('markIncorrectBtn');
+            if (correctBtn) {
+              correctBtn.className = meta.status === 'correct'
+                ? 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-emerald-400 bg-emerald-600 text-white shadow transition active:scale-95'
+                : 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95';
+            }
+            if (incorrectBtn) {
+              incorrectBtn.className = meta.status === 'incorrect'
+                ? 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-rose-400 bg-rose-600 text-white shadow transition active:scale-95'
+                : 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95';
+            }
+          } else {
+            optPanel.classList.add('hidden');
+          }
+        }
 
         const intervalStartBtn = document.getElementById('intervalStartBtn');
         if (intervalStartBtn) {
@@ -1300,9 +1752,9 @@
         }
       }
 
-      // Live character-by-character typing feedback
       function renderHonestyFeedback(expected, typed) {
         const preview = document.getElementById('honestyPreview');
+        if (!preview) return;
         let html = '';
         for (let i = 0; i < expected.length; i++) {
           const ch = expected[i];
@@ -1332,13 +1784,11 @@
         return String(str).replace(/"/g, '&quot;');
       }
 
-      // Helper to read active target ID safely
       function s_checkActiveTargetId() {
         const s = getCurrentSession();
         return s ? s.activeTargetId : null;
       }
 
-      // Start new session helper
       function startNewSession() {
         const fresh = createBlankSession(getTodayISO());
         commitChange((st) => {
@@ -1350,11 +1800,9 @@
       }
 
       // ==================== EVENT LISTENERS ====================
-      // Global UNDO / REDO buttons & keyboard shortcuts
       document.getElementById('undoBtn').addEventListener('click', performUndo);
       document.getElementById('redoBtn').addEventListener('click', performRedo);
 
-      // HOW TO USE modal controls
       document.getElementById('howToUseBtn').addEventListener('click', () => {
         document.getElementById('howToUseModal').classList.remove('hidden');
       });
@@ -1367,33 +1815,69 @@
         }
       });
 
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
-          if (document.activeElement?.tagName !== 'INPUT') {
-            e.preventDefault();
-            performUndo();
-          }
-        } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) {
-          if (document.activeElement?.tagName !== 'INPUT') {
-            e.preventDefault();
-            performRedo();
-          }
+      document.getElementById('whyUseThisBtn').addEventListener('click', () => {
+        document.getElementById('whyUseThisModal').classList.remove('hidden');
+      });
+      document.getElementById('closeWhyUseThisBtn').addEventListener('click', () => {
+        document.getElementById('whyUseThisModal').classList.add('hidden');
+      });
+      document.getElementById('whyUseThisModal').addEventListener('click', (e) => {
+        if (e.target.id === 'whyUseThisModal') {
+          document.getElementById('whyUseThisModal').classList.add('hidden');
         }
       });
 
-      // Brand home button
+      // Light / Dark Mode Switch (persisted locally)
+      const THEME_STORAGE_KEY = 'studySystemPt2_theme';
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        const htmlEl = document.documentElement;
+        htmlEl.classList.toggle('light', isLight);
+        htmlEl.classList.toggle('dark', !isLight);
+
+        const labelEl = document.getElementById('homeThemeLabel');
+        const iconEl = document.getElementById('homeThemeIcon');
+        const dotEl = document.getElementById('homeThemeDot');
+        if (labelEl) {
+          labelEl.textContent = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+        }
+        if (iconEl) {
+          if (isLight) {
+            iconEl.className = 'flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-600';
+            iconEl.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>`;
+          } else {
+            iconEl.className = 'flex items-center justify-center w-6 h-6 rounded-lg bg-amber-400/20 text-amber-300';
+            iconEl.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>`;
+          }
+        }
+        if (dotEl) {
+          dotEl.className = isLight
+            ? 'w-3.5 h-3.5 rounded-full bg-amber-500 transition-transform translate-x-4'
+            : 'w-3.5 h-3.5 rounded-full bg-indigo-400 transition-transform translate-x-0';
+        }
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
+        } catch {
+          // Ignore storage errors
+        }
+      }
+
+      document.getElementById('homeThemeToggleBtn').addEventListener('click', () => {
+        const isCurrentlyLight = document.documentElement.classList.contains('light');
+        applyTheme(isCurrentlyLight ? 'dark' : 'light');
+        showToast(isCurrentlyLight ? 'Dark mode enabled' : 'Light mode enabled');
+      });
+
       document.getElementById('brandHomeBtn').addEventListener('click', () => {
         stopAllTimers();
         commitChange((st) => { st.screen = 'home'; });
       });
 
-      // Home Screen buttons
       document.getElementById('homeStartNewBtn').addEventListener('click', startNewSession);
       document.getElementById('homeOldSessionsBtn').addEventListener('click', () => {
         commitChange((st) => { st.screen = 'oldSessions'; });
       });
 
-      // Header quick inline rename button (active session)
       document.getElementById('headerRenameBtn').addEventListener('click', (e) => {
         e.stopPropagation();
         const sess = getCurrentSession();
@@ -1440,13 +1924,11 @@
         input.addEventListener('blur', commitRename);
       });
 
-      // Old Sessions Screen buttons
       document.getElementById('oldSessionsBackBtn').addEventListener('click', () => {
         commitChange((st) => { st.screen = 'home'; });
       });
       document.getElementById('oldSessionsStartNewBtn').addEventListener('click', startNewSession);
 
-      // Setup Screen buttons
       document.getElementById('setupToOldSessionsBtn').addEventListener('click', () => {
         commitChange((st) => { st.screen = 'oldSessions'; });
       });
@@ -1461,6 +1943,264 @@
         commitChange((st) => {
           const s = st.sessions.find((x) => x.id === st.currentSessionId);
           if (s) s.name = '';
+        });
+      });
+
+      function openAnswerModalForQuestion(qNum) {
+        const curSess = getCurrentSession();
+        const titled = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0) : [];
+        const activeTarget = titled.find((t) => t.id === curSess?.activeTargetId) || titled[0] || null;
+        const meta = (activeTarget && activeTarget.qMeta && activeTarget.qMeta[qNum]) || { options: [], typedAnswer: '', status: null };
+        const selectedOpts = Array.isArray(meta.options) ? meta.options : [];
+        const hasAnyAnswer = selectedOpts.length > 0 || (meta.typedAnswer && meta.typedAnswer.trim().length > 0);
+        const titleEl = document.getElementById('redAlertTitle');
+        const subEl = document.getElementById('redAlertSubtitle');
+        if (titleEl) titleEl.textContent = `Mark the answer for question ${qNum}`;
+        if (subEl) {
+          subEl.textContent = extraTimeUsedForCurrentQ
+            ? "Make sure you don't take extra time for every 2nd question, Keep working"
+            : 'Select option(s) below or type your numerical answer';
+        }
+
+        // Hide extra time options completely once extra time has been used for this question
+        const extraTimeSection = document.getElementById('redAlertExtraTimeSection');
+        if (extraTimeSection) {
+          if (extraTimeUsedForCurrentQ || meta.extraTimeUsed) {
+            extraTimeSection.classList.add('hidden');
+          } else {
+            extraTimeSection.classList.remove('hidden');
+          }
+        }
+
+        document.querySelectorAll('.modal-qopt-btn').forEach((btn) => {
+          const opt = btn.getAttribute('data-modal-qopt');
+          const active = selectedOpts.includes(opt);
+          btn.className = active
+            ? 'modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-indigo-400 bg-indigo-600 text-white shadow-lg transition active:scale-95'
+            : 'modal-qopt-btn py-3.5 rounded-2xl text-lg font-extrabold border border-zinc-700 bg-zinc-950 text-zinc-200 hover:border-indigo-500 transition active:scale-95';
+        });
+
+        const typedInp = document.getElementById('modalTypedAnswerInput');
+        if (typedInp) {
+          const hasSelectedOpts = selectedOpts.length > 0;
+          typedInp.value = hasSelectedOpts ? '' : (meta.typedAnswer || '');
+          typedInp.disabled = hasSelectedOpts;
+          typedInp.placeholder = hasSelectedOpts
+            ? 'Unselect options to type integer answer'
+            : 'Type answer here...';
+          typedInp.className = hasSelectedOpts
+            ? 'w-full px-4 py-3 rounded-xl bg-zinc-950/50 border border-zinc-800 text-zinc-500 font-mono text-sm cursor-not-allowed opacity-60'
+            : 'w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500';
+        }
+
+        const revBtn = document.getElementById('modalMarkReviewBtn');
+        if (revBtn) {
+          revBtn.disabled = hasAnyAnswer;
+          if (hasAnyAnswer) {
+            revBtn.className = 'w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-zinc-800 bg-zinc-900 text-zinc-500 cursor-not-allowed opacity-50 transition';
+          } else {
+            revBtn.className = meta.status === 'review'
+              ? 'w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-amber-400 bg-amber-500 text-zinc-950 shadow transition active:scale-95'
+              : 'w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 transition active:scale-95';
+          }
+        }
+
+        document.getElementById('redAlertOverlay').classList.remove('hidden');
+      }
+
+      document.getElementById('intervalStartBtn').addEventListener('click', () => {
+        if (intervalRunning) {
+          clearInterval(intervalTimerId);
+          intervalTimerId = null;
+          intervalRunning = false;
+          renderQuestionsPanel();
+          return;
+        }
+        document.getElementById('adjustCountPanel').classList.add('hidden');
+        if (!isExtraTime) {
+          timerQuestionNumber = currentQuestionNumber;
+        }
+        intervalRunning = true;
+        document.getElementById('intervalStartBtn').textContent = 'Pause';
+        if (!isRedFlashPhase) {
+          document.getElementById('redAlertOverlay').classList.add('hidden');
+        }
+        renderQuestionsPanel();
+
+        intervalTimerId = setInterval(() => {
+          if (!isRedFlashPhase) {
+            intervalRemainingSec--;
+            document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+            if (intervalRemainingSec <= 0) {
+              playSingleBeep();
+              isRedFlashPhase = true;
+              if (intervalTimerId) {
+                clearInterval(intervalTimerId);
+                intervalTimerId = null;
+              }
+              intervalRunning = false;
+
+              if (!isExtraTime && !extraTimeUsedForCurrentQ) {
+                commitChange((st) => {
+                  const s = st.sessions.find((x) => x.id === st.currentSessionId);
+                  if (s) {
+                    s.questionsAttempted = (s.questionsAttempted || 0) + 1;
+                  }
+                }, { render: true });
+              }
+              openAnswerModalForQuestion(timerQuestionNumber);
+              renderQuestionsPanel();
+            }
+          }
+        }, 1000);
+      });
+
+      // Modal A B C D options
+      document.querySelectorAll('.modal-qopt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = btn.getAttribute('data-modal-qopt');
+          commitChange((st) => {
+            const s = st.sessions.find((x) => x.id === st.currentSessionId);
+            const t = s?.targets.find((x) => x.id === s.activeTargetId);
+            if (!t) return;
+            if (!t.qMeta) t.qMeta = {};
+            if (!t.qMeta[timerQuestionNumber]) t.qMeta[timerQuestionNumber] = { options: [], correctOptions: [], typedAnswer: '', status: null };
+            const opts = t.qMeta[timerQuestionNumber].options;
+            const idx = opts.indexOf(opt);
+            if (idx >= 0) opts.splice(idx, 1);
+            else opts.push(opt);
+            if (opts.length > 0) {
+              t.qMeta[timerQuestionNumber].typedAnswer = '';
+            }
+          });
+          openAnswerModalForQuestion(timerQuestionNumber);
+        });
+      });
+
+      // Modal typed answer input
+      document.getElementById('modalTypedAnswerInput').addEventListener('input', (e) => {
+        const val = e.target.value;
+        const s = getCurrentSession();
+        const t = s?.targets.find((x) => x.id === s.activeTargetId);
+        if (!t) return;
+        if (!t.qMeta) t.qMeta = {};
+        if (!t.qMeta[timerQuestionNumber]) t.qMeta[timerQuestionNumber] = { options: [], correctOptions: [], typedAnswer: '', status: null };
+        if (Array.isArray(t.qMeta[timerQuestionNumber].options) && t.qMeta[timerQuestionNumber].options.length > 0) {
+          e.target.value = '';
+          return;
+        }
+        t.qMeta[timerQuestionNumber].typedAnswer = val;
+        if (val.trim().length > 0 && t.qMeta[timerQuestionNumber].status === 'review') {
+          t.qMeta[timerQuestionNumber].status = null;
+        }
+        saveState();
+        const revBtn = document.getElementById('modalMarkReviewBtn');
+        if (revBtn) {
+          const hasText = val.trim().length > 0;
+          revBtn.disabled = hasText;
+          if (hasText) {
+            revBtn.className = 'w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-zinc-800 bg-zinc-900 text-zinc-500 cursor-not-allowed opacity-50 transition';
+          } else {
+            revBtn.className = t.qMeta[timerQuestionNumber].status === 'review'
+              ? 'w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-amber-400 bg-amber-500 text-zinc-950 shadow transition active:scale-95'
+              : 'w-full sm:flex-1 px-4 py-3 rounded-xl text-sm font-bold border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 transition active:scale-95';
+          }
+        }
+      });
+
+      // Modal skip for now (yellow highlight, close modal, start next question)
+      document.getElementById('modalMarkReviewBtn').addEventListener('click', () => {
+        const curSess = getCurrentSession();
+        const curTarget = curSess?.targets.find((x) => x.id === curSess.activeTargetId);
+        const curMeta = curTarget?.qMeta?.[timerQuestionNumber];
+        if (curMeta && ((Array.isArray(curMeta.options) && curMeta.options.length > 0) || (curMeta.typedAnswer && curMeta.typedAnswer.trim().length > 0))) {
+          return;
+        }
+        const skippedQNum = timerQuestionNumber;
+        commitChange((st) => {
+          const s = st.sessions.find((x) => x.id === st.currentSessionId);
+          const t = s?.targets.find((x) => x.id === s.activeTargetId);
+          if (!t) return;
+          if (!t.qMeta) t.qMeta = {};
+          if (!t.qMeta[skippedQNum]) t.qMeta[skippedQNum] = { options: [], correctOptions: [], typedAnswer: '', status: null };
+          t.qMeta[skippedQNum].status = 'review';
+        }, { render: false });
+
+        isRedFlashPhase = false;
+        isExtraTime = false;
+        extraTimeUsedForCurrentQ = false;
+        const titled = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0) : [];
+        const activeTarget = titled.find((t) => t.id === curSess?.activeTargetId) || titled[0] || null;
+        const totalQ = activeTarget ? Math.max(1, activeTarget.total || 1) : 1;
+        const isLastQuestion = skippedQNum >= totalQ;
+        document.getElementById('redAlertOverlay').classList.add('hidden');
+        intervalRemainingSec = getIntervalDurationSec();
+        document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+        if (isLastQuestion) {
+          stopAllTimers();
+          renderQuestionsPanel();
+          showToast('Last question finished — timer stopped', 2800);
+        } else {
+          timerQuestionNumber = timerQuestionNumber + 1;
+          currentQuestionNumber = timerQuestionNumber;
+          renderQuestionsPanel();
+          if (!intervalRunning) {
+            document.getElementById('intervalStartBtn').click();
+          }
+        }
+      });
+
+      // Modal Save & Next Question
+      document.getElementById('modalNextQuestionBtn').addEventListener('click', () => {
+        const finishedQNum = timerQuestionNumber;
+        commitChange((st) => {
+          const s = st.sessions.find((x) => x.id === st.currentSessionId);
+          const t = s?.targets.find((x) => x.id === s.activeTargetId);
+          if (!t) return;
+          if (!t.qMeta) t.qMeta = {};
+          if (!t.qMeta[finishedQNum]) t.qMeta[finishedQNum] = { options: [], correctOptions: [], typedAnswer: '', status: null };
+          const meta = t.qMeta[finishedQNum];
+          const hasAnswer = (Array.isArray(meta.options) && meta.options.length > 0) || (meta.typedAnswer && meta.typedAnswer.trim().length > 0);
+          meta.status = hasAnswer ? 'answered' : 'review';
+        }, { render: false });
+
+        isRedFlashPhase = false;
+        isExtraTime = false;
+        extraTimeUsedForCurrentQ = false;
+        const curSess = getCurrentSession();
+        const titled = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0) : [];
+        const activeTarget = titled.find((t) => t.id === curSess?.activeTargetId) || titled[0] || null;
+        const totalQ = activeTarget ? Math.max(1, activeTarget.total || 1) : 1;
+        const isLastQuestion = finishedQNum >= totalQ;
+        document.getElementById('redAlertOverlay').classList.add('hidden');
+        intervalRemainingSec = getIntervalDurationSec();
+        document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+        if (isLastQuestion) {
+          stopAllTimers();
+          renderQuestionsPanel();
+          showToast('Last question finished — timer stopped', 2800);
+        } else {
+          timerQuestionNumber = timerQuestionNumber + 1;
+          currentQuestionNumber = timerQuestionNumber;
+          renderQuestionsPanel();
+          if (!intervalRunning) {
+            document.getElementById('intervalStartBtn').click();
+          }
+        }
+      });
+
+      // Answer Modal Extra Time Buttons (1 extra time per question, auto-resumes timer)
+      document.querySelectorAll('.red-extra-time-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (extraTimeUsedForCurrentQ) return;
+          const extraSec = parseInt(btn.getAttribute('data-extra-sec'), 10) || 120;
+          isRedFlashPhase = false;
+          isExtraTime = true;
+          extraTimeUsedForCurrentQ = true;
+          intervalRemainingSec = extraSec;
+          document.getElementById('redAlertOverlay').classList.add('hidden');
+          document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+          document.getElementById('intervalStartBtn').click();
         });
       });
       document.getElementById('sessionDateInput').addEventListener('change', (e) => {
@@ -1593,60 +2333,6 @@
         return `${mins} min ${secs} sec`;
       }
 
-      document.getElementById('intervalStartBtn').addEventListener('click', () => {
-        if (intervalRunning) {
-          clearInterval(intervalTimerId);
-          intervalTimerId = null;
-          intervalRunning = false;
-          renderQuestionsPanel();
-          return;
-        }
-        document.getElementById('adjustCountPanel').classList.add('hidden');
-        intervalRunning = true;
-        document.getElementById('intervalStartBtn').textContent = 'Pause';
-        if (!isRedFlashPhase) {
-          document.getElementById('redAlertOverlay').classList.add('hidden');
-        }
-
-        intervalTimerId = setInterval(() => {
-          if (!isRedFlashPhase) {
-            intervalRemainingSec--;
-            document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
-            if (intervalRemainingSec <= 0) {
-              playSingleBeep();
-              isRedFlashPhase = true;
-              redFlashRemainingSec = 10;
-              document.getElementById('redAlertCountdown').textContent = redFlashRemainingSec;
-              document.getElementById('redAlertOverlay').classList.remove('hidden');
-              document.getElementById('intervalStatusBadge').textContent = `You have attempted the question for ${formatIntervalLabel(getIntervalDurationSec())} now start the next question`;
-              commitChange((st) => {
-                const s = st.sessions.find((x) => x.id === st.currentSessionId);
-                if (s) {
-                  s.questionsAttempted = (s.questionsAttempted || 0) + 1;
-                }
-              }, { render: true });
-              const attEl = document.getElementById('totalAttemptedCounter');
-              const curSess = getCurrentSession();
-              const attemptedNow = curSess ? (curSess.questionsAttempted || 0) : 0;
-              if (attEl) attEl.textContent = attemptedNow;
-              document.getElementById('redAlertMessage').textContent = `You have attempted the question for ${formatIntervalLabel(getIntervalDurationSec())} now start the next question`;
-              document.getElementById('redAlertAttempted').textContent = `no. of questions attempted = ${attemptedNow}`;
-            }
-          } else {
-            redFlashRemainingSec--;
-            document.getElementById('redAlertCountdown').textContent = redFlashRemainingSec;
-            document.getElementById('intervalTimerDisplay').textContent = formatMMSS(redFlashRemainingSec);
-            if (redFlashRemainingSec <= 0) {
-              isRedFlashPhase = false;
-              document.getElementById('redAlertOverlay').classList.add('hidden');
-              intervalRemainingSec = getIntervalDurationSec();
-              document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
-              document.getElementById('intervalStatusBadge').textContent = 'Question Interval Timer';
-            }
-          }
-        }, 1000);
-      });
-
       document.getElementById('intervalStopBtn').addEventListener('click', () => {
         stopAllTimers();
         intervalRemainingSec = getIntervalDurationSec();
@@ -1683,6 +2369,102 @@
         showToast('Question count updated');
       });
 
+      // Per-Question Options (A B C D multi-select) & Highlight Status Listeners
+      document.querySelectorAll('.q-abcd-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = btn.getAttribute('data-qopt');
+          commitChange((st) => {
+            const s = st.sessions.find((x) => x.id === st.currentSessionId);
+            const t = s?.targets.find((x) => x.id === s.activeTargetId);
+            if (!t) return;
+            if (!t.qMeta) t.qMeta = {};
+            if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], correctOptions: [], status: null };
+            const opts = t.qMeta[currentQuestionNumber].options;
+            const idx = opts.indexOf(opt);
+            if (idx >= 0) opts.splice(idx, 1);
+            else opts.push(opt);
+          });
+        });
+      });
+
+      document.querySelectorAll('.q-correct-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = btn.getAttribute('data-qcorrect');
+          commitChange((st) => {
+            const s = st.sessions.find((x) => x.id === st.currentSessionId);
+            const t = s?.targets.find((x) => x.id === s.activeTargetId);
+            if (!t) return;
+            if (!t.qMeta) t.qMeta = {};
+            if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], correctOptions: [], correctTypedAnswer: '', status: null };
+            if (!Array.isArray(t.qMeta[currentQuestionNumber].correctOptions)) t.qMeta[currentQuestionNumber].correctOptions = [];
+            const opts = t.qMeta[currentQuestionNumber].correctOptions;
+            const idx = opts.indexOf(opt);
+            if (idx >= 0) opts.splice(idx, 1);
+            else opts.push(opt);
+            if (opts.length > 0) {
+              t.qMeta[currentQuestionNumber].correctTypedAnswer = '';
+            }
+          });
+        });
+      });
+
+      document.getElementById('correctTypedAnswerInput')?.addEventListener('input', (e) => {
+        const val = e.target.value;
+        const s = getCurrentSession();
+        const t = s?.targets.find((x) => x.id === s.activeTargetId);
+        if (!t) return;
+        if (!t.qMeta) t.qMeta = {};
+        if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], correctOptions: [], correctTypedAnswer: '', status: null };
+        if (Array.isArray(t.qMeta[currentQuestionNumber].correctOptions) && t.qMeta[currentQuestionNumber].correctOptions.length > 0) {
+          e.target.value = '';
+          return;
+        }
+        t.qMeta[currentQuestionNumber].correctTypedAnswer = val;
+        saveState();
+      });
+
+      function hasMarkedAnswerForCurrentQuestion() {
+        const s = getCurrentSession();
+        const t = s?.targets.find((x) => x.id === s.activeTargetId);
+        const meta = t?.qMeta?.[currentQuestionNumber];
+        if (!meta) return false;
+        const hasOpt = Array.isArray(meta.options) && meta.options.length > 0;
+        const hasTyped = typeof meta.typedAnswer === 'string' && meta.typedAnswer.trim().length > 0;
+        return hasOpt || hasTyped;
+      }
+
+      document.getElementById('markCorrectBtn').addEventListener('click', () => {
+        if (!hasMarkedAnswerForCurrentQuestion()) {
+          showToast('First solve the question and mark your answer, then use Correct/Incorrect', 3200);
+          return;
+        }
+        commitChange((st) => {
+          const s = st.sessions.find((x) => x.id === st.currentSessionId);
+          const t = s?.targets.find((x) => x.id === s.activeTargetId);
+          if (!t) return;
+          if (!t.qMeta) t.qMeta = {};
+          if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], status: null };
+          t.qMeta[currentQuestionNumber].status =
+            t.qMeta[currentQuestionNumber].status === 'correct' ? 'answered' : 'correct';
+        });
+      });
+
+      document.getElementById('markIncorrectBtn').addEventListener('click', () => {
+        if (!hasMarkedAnswerForCurrentQuestion()) {
+          showToast('First solve the question and mark your answer, then use Correct/Incorrect', 3200);
+          return;
+        }
+        commitChange((st) => {
+          const s = st.sessions.find((x) => x.id === st.currentSessionId);
+          const t = s?.targets.find((x) => x.id === s.activeTargetId);
+          if (!t) return;
+          if (!t.qMeta) t.qMeta = {};
+          if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], status: null };
+          t.qMeta[currentQuestionNumber].status =
+            t.qMeta[currentQuestionNumber].status === 'incorrect' ? 'answered' : 'incorrect';
+        });
+      });
+
       // Honesty Prompt Typing & Enter Completion
       const honestyInput = document.getElementById('honestyInput');
       honestyInput.addEventListener('input', () => {
@@ -1700,6 +2482,18 @@
           if (!active) return;
           const requiredText = `I have completed ${active.name.trim()} and I am completely honest to myself`;
           if (honestyInput.value === requiredText) {
+            // Check if any question is still marked as 'review' (skip for now)
+            const qMetaMap = active.qMeta || {};
+            const skippedQs = Object.keys(qMetaMap)
+              .filter((q) => qMetaMap[q] && qMetaMap[q].status === 'review')
+              .map(Number)
+              .sort((a, b) => a - b);
+
+            if (skippedQs.length > 0) {
+              showToast(`Finish skipped question(s) first: Q${skippedQs.join(', Q')}`);
+              return;
+            }
+
             honestyInput.value = '';
             commitChange((st) => {
               const s = st.sessions.find((x) => x.id === st.currentSessionId);
@@ -1717,6 +2511,11 @@
       });
 
       // Initial boot
+      try {
+        applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'dark');
+      } catch {
+        applyTheme('dark');
+      }
       render();
     })();
   </script>
