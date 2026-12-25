@@ -752,7 +752,7 @@
         <div class="dash-inset p-3.5 rounded-xl space-y-1.5">
           <div class="text-xs sm:text-sm font-semibold text-white">2. Study Theory (Optional)</div>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Click <strong class="text-zinc-200 font-semibold">Begin →</strong> and switch to the <strong class="text-zinc-200 font-semibold">Theory</strong> tab. Only your Theory targets (<strong class="text-zinc-200 font-semibold">0</strong> questions) are listed here. Pick 10, 15, 30 min—or enter a custom time—and press <strong class="text-zinc-200 font-semibold">Start Timer</strong>. When time runs out, a 7-second blue screen reminds you to switch to solving questions.
+            Click <strong class="text-zinc-200 font-semibold">Begin →</strong> and switch to the <strong class="text-zinc-200 font-semibold">Theory</strong> tab. Only your Theory targets (<strong class="text-zinc-200 font-semibold">0</strong> questions) appear here. Press <strong class="text-zinc-200 font-semibold">Play</strong> to start the stopwatch from <strong class="text-zinc-200 font-semibold">00:00</strong> and <strong class="text-zinc-200 font-semibold">Pause</strong> anytime—it never resets and continuously updates your <strong class="text-zinc-200 font-semibold">Theory time studied</strong> counter. Click any Theory target card to mark it completed.
           </p>
         </div>
 
@@ -863,7 +863,7 @@
         <div class="dash-inset p-3.5 rounded-xl space-y-1">
           <div class="text-xs sm:text-sm font-semibold text-white">Matches Your Exact Book or Sheet</div>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Solving Q25 to Q60 from a coaching module? Enter the exact question range and your grid numbers match your sheet 1-to-1. Studying chapters with no questions? Set count to <strong class="text-zinc-200 font-semibold">0</strong> so Theory and Practice stay cleanly separated—with a blue-screen reminder when Theory time ends.
+            Solving Q25 to Q60 from a coaching module? Enter the exact question range and your grid numbers match your sheet 1-to-1. Studying chapters with no questions? Set count to <strong class="text-zinc-200 font-semibold">0</strong> so Theory and Practice stay cleanly separated—with a persistent Theory stopwatch and one-click target completion.
           </p>
         </div>
 
@@ -1265,31 +1265,21 @@
       <!-- ===== THEORY MODE ===== -->
       <div id="theoryPanel" class="hidden space-y-6">
         <div class="dash-card p-6 sm:p-10 rounded-2xl text-center space-y-6 max-w-3xl mx-auto">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-400">
-            Theory Focus Timer
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-400">
+              Theory Stopwatch
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-500/35 text-[11px] font-semibold text-emerald-300">
+              <span>Theory time studied:</span>
+              <span id="theoryStudiedCounter" class="font-mono font-bold tabular-nums">0 min 00 sec</span>
+            </div>
           </div>
           <div class="flex justify-center py-2">
-            <div id="theoryTimerDisplay" class="timer-display timer-style-classic text-5xl sm:text-7xl">15:00</div>
+            <div id="theoryTimerDisplay" class="timer-display timer-style-classic text-5xl sm:text-7xl">00:00</div>
           </div>
-          <div class="flex items-center justify-center gap-2 flex-wrap">
-            <button type="button" data-theory-min="10" class="theory-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">10 min</button>
-            <button type="button" data-theory-min="15" class="theory-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">15 min</button>
-            <button type="button" data-theory-min="30" class="theory-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition">30 min</button>
-          </div>
-          <!-- Custom Theory Time Limit -->
-          <div class="inline-flex items-center justify-center gap-2 flex-wrap text-xs px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800">
-            <span class="text-zinc-400 font-medium">Custom</span>
-            <input id="theoryCustomMinInput" type="number" min="0" max="300" placeholder="min" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500" />
-            <span class="text-zinc-500 font-mono">:</span>
-            <input id="theoryCustomSecInput" type="number" min="0" max="59" placeholder="sec" class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500" />
-            <button id="theoryCustomSetBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-indigo-600/25 border border-zinc-700 hover:border-indigo-500/50 text-zinc-200 font-semibold transition active:scale-95">Set</button>
-          </div>
-          <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
-            <button id="theoryStartPauseBtn" type="button" class="flex-1 sm:flex-none min-w-[140px] px-6 py-3 sm:py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-950/35 transition active:scale-95">
-              Start Timer
-            </button>
-            <button id="theoryResetBtn" type="button" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 rounded-xl text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/70 text-zinc-200 transition active:scale-95">
-              Reset
+          <div class="flex items-center justify-center pt-1">
+            <button id="theoryStartPauseBtn" type="button" class="w-full sm:w-auto min-w-[160px] px-7 py-3 sm:py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-950/35 transition active:scale-95">
+              Play
             </button>
           </div>
         </div>
@@ -1583,6 +1573,7 @@
           date: dateStr,
           createdAt: Date.now(),
           theoryMinutesDone: 0,
+          theoryElapsedSec: 0,
           questionsAttempted: 0,
           targets: [
             { id: 't_p', subject: 'Physics', name: '', done: 0, total: 20, completed: false, isTheory: false, qStart: null, qEnd: null, manualCountLocked: false },
@@ -1750,9 +1741,36 @@
       let redoStack = [];
 
       // Ephemeral Timer State
-      let theoryRemainingSec = state.theoryMinutes * 60;
       let theoryTimerId = null;
       let theoryRunning = false;
+
+      function getSessionTheoryElapsedSec(sess) {
+        if (!sess) return 0;
+        if (typeof sess.theoryElapsedSec === 'number' && !Number.isNaN(sess.theoryElapsedSec)) {
+          return Math.max(0, Math.floor(sess.theoryElapsedSec));
+        }
+        return Math.max(0, Math.floor((sess.theoryMinutesDone || 0) * 60));
+      }
+
+      function formatStopwatch(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
+        if (h > 0) {
+          return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+        }
+        return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function formatTheoryStudiedText(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        if (hrs > 0) return `${hrs}h ${mins}m ${String(secs).padStart(2, '0')}s`;
+        return `${mins} min ${String(secs).padStart(2, '0')} sec`;
+      }
 
       function getIntervalDurationSec() {
         return typeof state.intervalSeconds === 'number'
@@ -1969,7 +1987,7 @@
           btnLabel.textContent = `TIMER: ${found.label.toUpperCase()}`;
         }
 
-        renderTimerDisplay('theoryTimerDisplay', formatMMSS(theoryRemainingSec));
+        renderTimerDisplay('theoryTimerDisplay', formatStopwatch(getSessionTheoryElapsedSec(getCurrentSession())));
         renderTimerDisplay(
           'intervalTimerDisplay',
           isRedFlashPhase ? formatMMSS(redFlashRemainingSec) : formatMMSS(intervalRemainingSec)
@@ -2569,7 +2587,7 @@
           const label = d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' });
           const matching = state.sessions.filter((s) => s.date === iso);
           const doneSum = matching.reduce((acc, s) => acc + s.targets.reduce((a, t) => a + (t.done || 0), 0), 0);
-          const theorySum = matching.reduce((acc, s) => acc + (s.theoryMinutesDone || 0), 0);
+          const theorySum = matching.reduce((acc, s) => acc + Math.max(s.theoryMinutesDone || 0, Math.floor((s.theoryElapsedSec || 0) / 60)), 0);
           const completedSum = matching.reduce((acc, s) => acc + s.targets.filter((t) => t.completed && t.name.trim()).length, 0);
           days.push({ iso, label, doneSum, theorySum, completedSum, count: matching.length });
         }
@@ -2613,20 +2631,14 @@
       }
 
       function renderTheoryPanel() {
-        renderTimerDisplay('theoryTimerDisplay', formatMMSS(theoryRemainingSec));
-        document.getElementById('theoryStartPauseBtn').textContent = theoryRunning ? 'Pause Timer' : 'Start Timer';
-
-        document.querySelectorAll('.theory-preset-btn').forEach((btn) => {
-          const m = parseInt(btn.getAttribute('data-theory-min'), 10);
-          btn.className = `theory-preset-btn px-4 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 ${
-            state.theoryMinutes === m
-              ? 'bg-indigo-600/20 border-indigo-500/70 text-indigo-300'
-              : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
-          }`;
-        });
-
-        // Show only titled theory targets (question count === 0)
         const sess = getCurrentSession();
+        const elapsedSec = getSessionTheoryElapsedSec(sess);
+        renderTimerDisplay('theoryTimerDisplay', formatStopwatch(elapsedSec));
+        const studiedEl = document.getElementById('theoryStudiedCounter');
+        if (studiedEl) studiedEl.textContent = formatTheoryStudiedText(elapsedSec);
+        document.getElementById('theoryStartPauseBtn').textContent = theoryRunning ? 'Pause' : 'Play';
+
+        // Show only titled theory targets (question count === 0), clickable to toggle completion
         const grid = document.getElementById('theoryTargetsGrid');
         grid.innerHTML = '';
         const theoryTargets = sess.targets.filter(
@@ -2639,14 +2651,36 @@
         }
 
         theoryTargets.forEach((t) => {
-          const box = document.createElement('div');
-          box.className = `dash-card p-4 rounded-2xl flex items-center justify-between gap-2 ${
-            t.completed ? 'border-emerald-500/40 opacity-70' : 'border-indigo-500/40'
+          const box = document.createElement('button');
+          box.type = 'button';
+          box.className = `dash-card p-4 rounded-2xl flex items-center justify-between gap-3 text-left transition-all cursor-pointer active:scale-[0.98] ${
+            t.completed
+              ? 'border-emerald-500/50 bg-emerald-600/10'
+              : 'border-indigo-500/40 hover:border-indigo-400/70'
           }`;
           box.innerHTML = `
-            <div class="text-sm font-semibold truncate ${t.completed ? 'line-through text-zinc-400' : 'text-zinc-100'}">${escapeHtml(t.name)}</div>
-            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/35">Theory</span>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 h-5 shrink-0 rounded-full border flex items-center justify-center text-[11px] font-bold transition ${
+                t.completed
+                  ? 'bg-emerald-600 border-emerald-400 text-white'
+                  : 'bg-zinc-950 border-zinc-700 text-transparent'
+              }">✓</span>
+              <div class="text-sm font-semibold truncate ${t.completed ? 'line-through text-zinc-400' : 'text-zinc-100'}">${escapeHtml(t.name)}</div>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+              t.completed
+                ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/40'
+                : 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/35'
+            }">${t.completed ? 'Completed' : 'Theory'}</span>
           `;
+          box.addEventListener('click', () => {
+            commitChange((st) => {
+              const s = st.sessions.find((x) => x.id === st.currentSessionId);
+              const targetObj = s?.targets.find((x) => x.id === t.id);
+              if (targetObj) targetObj.completed = !targetObj.completed;
+            });
+            showToast(!t.completed ? `Completed: ${t.name}` : `Reopened: ${t.name}`);
+          });
           grid.appendChild(box);
         });
       }
@@ -3452,7 +3486,6 @@
       // Execution Screen Mode Switch & Return Switch
       document.getElementById('modeTheoryBtn').addEventListener('click', () => {
         stopAllTimers();
-        theoryRemainingSec = state.theoryMinutes * 60;
         commitChange((st) => { st.execMode = 'theory'; });
       });
       document.getElementById('modeQuestionsBtn').addEventListener('click', () => {
@@ -3486,28 +3519,7 @@
         });
       });
 
-      // Theory Timer Controls
-      document.querySelectorAll('.theory-preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const m = parseInt(btn.getAttribute('data-theory-min'), 10);
-          stopAllTimers();
-          theoryRemainingSec = m * 60;
-          commitChange((st) => { st.theoryMinutes = m; });
-        });
-      });
-      document.getElementById('theoryCustomSetBtn').addEventListener('click', () => {
-        const mins = Math.max(0, parseInt(document.getElementById('theoryCustomMinInput').value, 10) || 0);
-        const secs = Math.max(0, Math.min(59, parseInt(document.getElementById('theoryCustomSecInput').value, 10) || 0));
-        const totalSec = mins * 60 + secs;
-        if (totalSec <= 0) {
-          showToast('Enter a custom time greater than 0');
-          return;
-        }
-        stopAllTimers();
-        theoryRemainingSec = totalSec;
-        commitChange((st) => { st.theoryMinutes = Math.max(1, Math.round(totalSec / 60)); });
-        showToast(`Theory timer set to ${formatMMSS(totalSec)}`);
-      });
+      // Theory Stopwatch Control (starts at 00:00, only increases, Play/Pause only, no Reset)
       document.getElementById('theoryStartPauseBtn').addEventListener('click', () => {
         if (theoryRunning) {
           clearInterval(theoryTimerId);
@@ -3516,27 +3528,17 @@
         } else {
           theoryRunning = true;
           theoryTimerId = setInterval(() => {
-            theoryRemainingSec--;
-            renderTimerDisplay('theoryTimerDisplay', formatMMSS(theoryRemainingSec));
-            if (theoryRemainingSec <= 0) {
-              playSingleBeep();
-              const completedMins = state.theoryMinutes;
-              stopAllTimers();
-              theoryRemainingSec = state.theoryMinutes * 60;
-              commitChange((st) => {
-                const s = st.sessions.find((x) => x.id === st.currentSessionId);
-                if (s) s.theoryMinutesDone = (s.theoryMinutesDone || 0) + completedMins;
-              });
-              showTheoryBlueAlert();
-              showToast(`Theory block complete! (+${completedMins} min)`);
-            }
+            const s = getCurrentSession();
+            if (!s) return;
+            const nextElapsed = getSessionTheoryElapsedSec(s) + 1;
+            s.theoryElapsedSec = nextElapsed;
+            s.theoryMinutesDone = Math.max(s.theoryMinutesDone || 0, Math.floor(nextElapsed / 60));
+            saveState();
+            renderTimerDisplay('theoryTimerDisplay', formatStopwatch(nextElapsed));
+            const studiedEl = document.getElementById('theoryStudiedCounter');
+            if (studiedEl) studiedEl.textContent = formatTheoryStudiedText(nextElapsed);
           }, 1000);
         }
-        renderTheoryPanel();
-      });
-      document.getElementById('theoryResetBtn').addEventListener('click', () => {
-        stopAllTimers();
-        theoryRemainingSec = state.theoryMinutes * 60;
         renderTheoryPanel();
       });
 
