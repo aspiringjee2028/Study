@@ -21,7 +21,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@600;700;800&family=Playfair+Display:wght@600;700&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
     html, body {
       overflow-x: hidden;
@@ -169,6 +169,126 @@
     html.light ::-webkit-scrollbar-thumb {
       background: #a1a1aa;
     }
+
+    /* Timer Number Style Variants (applied to both Theory & Questions timers) */
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      transition: color 0.25s ease, text-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* 1. Classic */
+    .timer-style-classic {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    html.light .timer-style-classic {
+      color: #09090b !important;
+    }
+
+    /* 2. Neon Glow */
+    .timer-style-neon {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #67e8f9 !important;
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.75), 0 0 28px rgba(99, 102, 241, 0.55);
+    }
+    html.light .timer-style-neon {
+      color: #4338ca !important;
+      text-shadow: 0 0 10px rgba(99, 102, 241, 0.35), 0 0 22px rgba(6, 182, 212, 0.28);
+    }
+
+    /* 3. Digital LED */
+    .timer-style-digital {
+      font-family: 'Share Tech Mono', monospace;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: #34d399 !important;
+      background: #06130e !important;
+      border: 1.5px solid rgba(16, 185, 129, 0.45) !important;
+      border-radius: 1rem;
+      padding: 0.35rem 1.25rem;
+      box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.8), 0 0 18px rgba(16, 185, 129, 0.18);
+      text-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+    }
+
+    /* 4. Flip Clock */
+    .timer-style-flip {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-weight: 800;
+      gap: 0.28rem;
+    }
+    .timer-style-flip .flip-digit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0.82em;
+      padding: 0.16em 0.16em;
+      border-radius: 0.22em;
+      background: linear-gradient(180deg, #27272a 0%, #18181b 49%, #121215 51%, #1f1f23 100%);
+      border: 1px solid #3f3f46;
+      color: #fafafa !important;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .timer-style-flip .flip-digit::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(0, 0, 0, 0.6);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .timer-style-flip .flip-colon {
+      padding: 0 0.04em;
+      color: #818cf8 !important;
+      font-weight: 800;
+    }
+    html.light .timer-style-flip .flip-digit {
+      background: linear-gradient(180deg, #ffffff 0%, #f4f4f5 49%, #e4e4e7 51%, #f4f4f5 100%) !important;
+      border-color: #d4d4d8 !important;
+      color: #18181b !important;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    html.light .timer-style-flip .flip-digit::after {
+      background: rgba(24, 24, 27, 0.14);
+    }
+    html.light .timer-style-flip .flip-colon {
+      color: #4f46e5 !important;
+    }
+
+    /* 5. Retro Pixel */
+    .timer-style-pixel {
+      font-family: 'Silkscreen', monospace;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fbbf24 !important;
+      text-shadow: 3px 3px 0px rgba(180, 83, 9, 0.65);
+    }
+    html.light .timer-style-pixel {
+      color: #d97706 !important;
+      text-shadow: 3px 3px 0px rgba(251, 191, 36, 0.4);
+    }
+
+    /* 6. Minimal Serif */
+    .timer-style-minimal {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f4f4f5 !important;
+    }
+    html.light .timer-style-minimal {
+      color: #18181b !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/40 selection:text-white">
@@ -202,6 +322,18 @@
       <!-- Global UNDO & REDO Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end w-full sm:w-auto">
         <button
+          id="timerStyleBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 sm:py-1.5 rounded-lg text-[11px] font-bold bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-cyan-500/40 shadow transition active:scale-95"
+          title="Change how the timer numbers look"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timerStyleBtnLabel">TIMER: CLASSIC</span>
+        </button>
+
+        <button
           id="whyUseThisBtn"
           type="button"
           class="inline-flex items-center justify-center gap-1 px-2.5 py-2 sm:py-1.5 rounded-lg text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white border border-indigo-400/50 shadow transition active:scale-95"
@@ -214,9 +346,9 @@
           id="howToUseBtn"
           type="button"
           class="inline-flex items-center justify-center gap-1 px-2.5 py-2 sm:py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 hover:bg-amber-300 text-zinc-950 border border-amber-300/60 shadow transition active:scale-95"
-          title="How to use this timer"
+          title="How to use Study"
         >
-          <span>HOW TO USE</span>
+          <span>HOW TO USE?</span>
         </button>
 
         <button
@@ -249,14 +381,17 @@
   <!-- Toast / Non-blocking Message Banner -->
   <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[120] flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
-  <!-- HOW TO USE Modal -->
+  <!-- HOW TO USE? Modal -->
   <div
     id="howToUseModal"
     class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
   >
-    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-amber-400/40 shadow-2xl p-4 sm:p-6 space-y-4 my-auto">
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-amber-400/40 shadow-2xl p-4 sm:p-6 space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-        <h3 class="text-base font-extrabold text-amber-300 tracking-wide uppercase">How To Use</h3>
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-300 tracking-wide uppercase">How To Use?</h3>
+          <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">A simple step-by-step guide to running your study session</p>
+        </div>
         <button
           id="closeHowToUseBtn"
           type="button"
@@ -265,18 +400,87 @@
           Close
         </button>
       </div>
-      <ul class="space-y-2 text-xs sm:text-sm text-zinc-200 list-disc pl-5 leading-relaxed">
-        <li><strong class="text-white">Setup &amp; Sessions:</strong> Start a new session, add Physics, Chemistry, or Maths targets with question counts, or load your last 5 records in <strong class="text-white">Your old sessions</strong>.</li>
-        <li><strong class="text-white">Theory Mode:</strong> Pick 10/15/30 min or set a custom time. When finished, a 7-second blue alert reminds you to switch to questions.</li>
-        <li><strong class="text-white">Questions Timer:</strong> Select a target box, set your per-question interval (2/3/5 min or custom), and press <strong class="text-white">Play</strong>. Stop the timer before switching targets.</li>
-        <li><strong class="text-white">Answer Popup:</strong> When time ends, mark <strong class="text-white">A/B/C/D</strong> or type an integer answer (selecting an option locks the integer field). You can take <strong class="text-white">extra time once</strong> per question.</li>
-        <li><strong class="text-white">Skip or Save &amp; Next:</strong> Click <strong class="text-white">skip for now</strong> (only when blank) to highlight the question yellow, or <strong class="text-white">Save &amp; Next Question →</strong> to turn it green and auto-start the next question. The timer stops automatically after the last question.</li>
-        <li><strong class="text-white">Reviewing (Left Panel):</strong> Click any question number to see your <strong class="text-white">Marked Answer</strong>, then mark it <strong class="text-white">Correct</strong> (golden ★) or <strong class="text-white">Incorrect</strong> (red −, with fields to log the correct option/integer). Works only after an answer is marked.</li>
-        <li class="bg-amber-400/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 -ml-2.5 text-amber-100"><strong class="text-amber-300">Stop &amp; Update:</strong> Press <strong class="text-white">Stop</strong> to enter the exact number of questions you solved and update your target bar.</li>
-        <li class="bg-amber-400/15 border border-amber-400/40 rounded-lg px-2.5 py-1.5 -ml-2.5 text-amber-100"><strong class="text-amber-300">Target Completed?:</strong> Type the exact honesty sentence and press <strong class="text-white">Enter</strong>. All yellow <strong class="text-white">skip for now</strong> questions must be finished first (incorrect ones won't block you).</li>
-        <li><strong class="text-white">UNDO / REDO &amp; Theme:</strong> Use top-bar <strong class="text-white">UNDO / REDO</strong> anytime, and toggle <strong class="text-white">Light / Dark Mode</strong> from the Home screen.</li>
-      </ul>
-      <div class="pt-3 border-t border-zinc-800 text-right text-xs font-semibold text-amber-300/90">
+
+      <!-- Step-by-Step Flow -->
+      <div class="space-y-2.5">
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">1. Set Up Your Session &amp; Targets</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            Click <strong class="text-white">Start new session</strong> (or reopen a past one in <strong class="text-white">Your old sessions</strong>). Name your session, pick a date, and add topics under Physics, Chemistry, or Maths using <strong class="text-white">+</strong>.
+          </p>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            • <strong class="text-white">Question Range:</strong> Type the start and end numbers (e.g., <strong class="text-white">15 to 40</strong>) and <strong class="text-white">Question count</strong> calculates automatically.<br />
+            • <strong class="text-white">Manual Count:</strong> Type a count directly if you don't need a range (click <strong class="text-white">Use range</strong> anytime to unlock the range boxes).<br />
+            • <strong class="text-white">Theory Target:</strong> Set <strong class="text-white">Question count</strong> to <strong class="text-white">0</strong>. Theory targets appear <em>only</em> in Theory mode and stay hidden in Questions mode.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">2. Study Theory (Optional)</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            Click <strong class="text-white">Begin →</strong> and switch to the <strong class="text-white">Theory</strong> tab. Only your Theory targets (<strong class="text-white">0</strong> questions) are listed here. Pick 10, 15, 30 min—or enter a custom time—and press <strong class="text-white">Start Timer</strong>. When time runs out, a 7-second blue screen reminds you to switch to solving questions.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">3. Solve Questions With the Timer</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            In the <strong class="text-white">Questions</strong> tab, pick a target box, choose how much time you want per question (2, 3, 5 min, or custom), and press <strong class="text-white">Play</strong>. Use <strong class="text-white">Pause</strong> to take a breather or <strong class="text-white">Reset</strong> to restart the current question's timer. (Pause or Reset before switching targets.)
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">4. Mark Your Answer When Time Ends</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            When the countdown finishes, a popup appears for that question:
+          </p>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            • Pick <strong class="text-white">A / B / C / D</strong> (you can pick multiple) <em>or</em> type an <strong class="text-white">integer answer</strong>.<br />
+            • Need a bit more time? Pick an <strong class="text-white">extra time</strong> option—allowed <strong class="text-white">only once</strong> per question.<br />
+            • Click <strong class="text-white">skip for now</strong> (only when blank) to highlight the box yellow and move on, or <strong class="text-white">Save &amp; Next Question →</strong> to turn it green and auto-start the next question. The timer stops automatically after the last question.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">5. Auto-Check Answers &amp; View Accuracy</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            • <strong class="text-white">Per-Question Check:</strong> Click any solved or skipped question number in the grid to see your <strong class="text-white">Marked Answer</strong>. Select the <strong class="text-white">correct option</strong> (A/B/C/D) or type the <strong class="text-white">integer answer</strong> from your answer key—the app automatically compares them and lights up <strong class="text-emerald-400">Correct (★)</strong> or <strong class="text-rose-300">Incorrect (−)</strong>.<br />
+            • <strong class="text-amber-300">? check your answers:</strong> Click this button below Play &amp; Reset to see your auto-counted <strong class="text-white">Number of questions solved</strong> (green + red boxes), log your <strong class="text-white">Correct</strong> &amp; <strong class="text-white">Incorrect</strong> totals, view your live <strong class="text-white">Attempt : Correct / Incorrect</strong> ratios, and click <strong class="text-white">Save Count</strong> to update your progress bar.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-400/15 border border-amber-400/40 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-amber-300">6. Finish Honestly &amp; Stay Safe</div>
+          <p class="text-xs text-amber-100 leading-relaxed">
+            Under <strong class="text-white">Target Completed?</strong>, type the exact honesty sentence and press <strong class="text-white">Enter</strong>. Make sure no yellow <strong class="text-white">skip for now</strong> questions remain (red incorrect questions won't block you). Made a mistake? Use <strong class="text-white">UNDO / REDO</strong> or change your clock look with <strong class="text-white">TIMER</strong> in the top bar anytime, and switch <strong class="text-white">Light / Dark Mode</strong> on the Home screen.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Visual Color Key -->
+      <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Question Box Color Guide</div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="flex items-center gap-2 text-zinc-300">
+            <span class="w-5 h-5 rounded-md bg-emerald-600/25 border border-emerald-500/60 text-emerald-400 font-mono text-[10px] font-bold flex items-center justify-center">1</span>
+            <span>Answered / Solved</span>
+          </div>
+          <div class="flex items-center gap-2 text-zinc-300">
+            <span class="relative w-5 h-5 rounded-md bg-emerald-600/25 border border-emerald-500/60 text-emerald-400 font-mono text-[10px] font-bold flex items-center justify-center"><span class="absolute -top-1 -left-1 text-[9px] text-amber-400">★</span>2</span>
+            <span>Matched Answer (Correct)</span>
+          </div>
+          <div class="flex items-center gap-2 text-zinc-300">
+            <span class="relative w-5 h-5 rounded-md bg-rose-600/25 border border-rose-500/60 text-rose-300 font-mono text-[10px] font-bold flex items-center justify-center"><span class="absolute -top-1 -left-1 text-[10px] font-black text-rose-400">−</span>3</span>
+            <span>Wrong Answer (Incorrect)</span>
+          </div>
+          <div class="flex items-center gap-2 text-zinc-300">
+            <span class="w-5 h-5 rounded-md bg-amber-500/25 border border-amber-500/60 text-amber-300 font-mono text-[10px] font-bold flex items-center justify-center">4</span>
+            <span>Skipped for Now</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-zinc-800 text-right text-xs font-semibold text-amber-300/90">
         Made by Piyush~
       </div>
     </div>
@@ -287,9 +491,12 @@
     id="whyUseThisModal"
     class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
   >
-    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-indigo-500/40 shadow-2xl p-4 sm:p-6 space-y-4 my-auto">
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-indigo-500/40 shadow-2xl p-4 sm:p-6 space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-        <h3 class="text-base font-extrabold text-indigo-400 tracking-wide uppercase">Why Use This?</h3>
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-indigo-400 tracking-wide uppercase">Why Use This?</h3>
+          <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">What makes this different from a normal stopwatch or to-do list</p>
+        </div>
         <button
           id="closeWhyUseThisBtn"
           type="button"
@@ -298,19 +505,75 @@
           Close
         </button>
       </div>
+
       <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-        Built by <strong class="text-white">Piyush</strong> for serious, distraction-free study—this workspace turns daily study goals into real exam-paced execution instead of passive reading.
+        Most students lose hours either <strong class="text-white">getting stuck on one hard question</strong> or <strong class="text-white">reading notes without practicing</strong>. Built by <strong class="text-white">Piyush</strong>, this app trains you to study at real exam speed, check your accuracy automatically, and stay 100% honest with yourself.
       </p>
-      <ul class="space-y-2 text-xs sm:text-sm text-zinc-200 list-disc pl-5 leading-relaxed">
-        <li><strong class="text-white">Real Exam Time Pressure:</strong> Per-question interval timers with a strict one-time extra time limit stop you from getting stuck for 20 minutes on a single question.</li>
-        <li><strong class="text-white">Honesty-Locked Discipline:</strong> You can't casually check off a target—skipped questions must be completed and you confirm your effort with an honesty pledge.</li>
-        <li><strong class="text-white">Smart Mistake Tracking:</strong> Instantly spot <strong class="text-white">Answered</strong>, <strong class="text-white">Skipped</strong>, <strong class="text-white">Correct (★)</strong>, and <strong class="text-white">Incorrect (−)</strong> questions—and record the right answers for faster revision.</li>
-        <li><strong class="text-white">Theory vs. Practice Balance:</strong> The Theory timer's blue reminder keeps you from over-reading notes when you should be solving problems.</li>
-        <li><strong class="text-white">100% Private &amp; Instant:</strong> No logins, no clutter, no tracking—every session and weekly stat stays saved locally on your own device.</li>
-      </ul>
-      <div class="pt-3 border-t border-zinc-800 text-right text-xs font-semibold text-indigo-400">
+
+      <div class="space-y-2.5">
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">Stop Wasting 20 Minutes on One Question</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            Every question gets its own countdown timer and <strong class="text-white">only one extra-time chance</strong>. You learn to solve under real exam pressure—or skip smartly and come back later.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">Automatic Answer Checking &amp; Accuracy Tracking</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            Mark your A/B/C/D or integer answers as you solve. Afterward, just enter the answer key—the app automatically tells you which questions were <strong class="text-emerald-400">Correct (★)</strong> or <strong class="text-rose-300">Incorrect (−)</strong> and shows your exact <strong class="text-white">Attempt : Correct / Incorrect</strong> ratios.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">Matches Your Exact Book or Sheet</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            Solving Q25 to Q60 from a coaching module? Enter the exact question range and your grid numbers match your sheet 1-to-1. Studying chapters with no questions? Set count to <strong class="text-white">0</strong> so Theory and Practice stay cleanly separated—with a blue-screen reminder when Theory time ends.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">Honesty-Locked Progress (No Fake Checkmarks)</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            You can't mindlessly tick off a goal. The app makes sure you clear your skipped questions first and confirm your effort by typing an honesty pledge—building real daily discipline.
+          </p>
+        </div>
+
+        <div class="p-3 rounded-xl bg-zinc-950/60 border border-zinc-800 space-y-1">
+          <div class="text-xs sm:text-sm font-bold text-white">Zero Distractions, 100% Private</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            No accounts, no ads, no clutter. Your last 5 sessions, 7-day history, and lifetime solved-to-attempted ratio stay saved privately on your own device—with full <strong class="text-white">Undo / Redo</strong> and <strong class="text-white">Light / Dark Mode</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-zinc-800 text-right text-xs font-semibold text-indigo-400">
         Built for focused study by Piyush~
       </div>
+    </div>
+  </div>
+
+  <!-- TIMER STYLE PICKER Modal (opened from Top Bar) -->
+  <div
+    id="timerStyleModal"
+    class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+  >
+    <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-900 border border-cyan-500/40 shadow-2xl p-4 sm:p-6 space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-indigo-400 tracking-wide uppercase">Timer Number Style</h3>
+          <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Choose how both your Theory and Questions timer numbers look</p>
+        </div>
+        <button
+          id="closeTimerStyleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
+        >
+          Close
+        </button>
+      </div>
+
+      <div id="timerStyleGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </div>
   </div>
 
@@ -644,7 +907,9 @@
       <div id="theoryPanel" class="hidden space-y-5 sm:space-y-6">
         <div class="p-5 sm:p-8 rounded-2xl bg-zinc-900 border border-zinc-800 text-center space-y-5">
           <div class="text-xs font-semibold uppercase tracking-widest text-indigo-400">Theory Focus Timer</div>
-          <div id="theoryTimerDisplay" class="font-mono text-5xl sm:text-7xl font-bold tracking-tight text-white">15:00</div>
+          <div class="flex justify-center">
+            <div id="theoryTimerDisplay" class="timer-display timer-style-classic text-5xl sm:text-7xl">15:00</div>
+          </div>
           <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
             <button type="button" data-theory-min="10" class="theory-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">10 min</button>
             <button type="button" data-theory-min="15" class="theory-preset-btn px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold border transition">15 min</button>
@@ -725,19 +990,19 @@
                     None
                   </div>
                 </div>
-                <!-- Correct / Incorrect status buttons -->
+                <!-- Correct / Incorrect status indicators (non-interactable, glow automatically) -->
                 <div class="flex flex-col gap-1.5 pt-1 border-t border-zinc-800/80">
                   <div class="grid grid-cols-2 gap-2 sm:gap-1.5">
-                    <button type="button" id="markCorrectBtn" class="w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95">
+                    <button type="button" id="markCorrectBtn" disabled aria-disabled="true" class="w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-zinc-800 bg-zinc-900/60 text-zinc-500 opacity-60 pointer-events-none select-none cursor-default transition-all duration-300">
                       Correct
                     </button>
-                    <button type="button" id="markIncorrectBtn" class="w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95">
+                    <button type="button" id="markIncorrectBtn" disabled aria-disabled="true" class="w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-zinc-800 bg-zinc-900/60 text-zinc-500 opacity-60 pointer-events-none select-none cursor-default transition-all duration-300">
                       Incorrect
                     </button>
                   </div>
                 </div>
-                <!-- Selectable Correct Options (only shown when Incorrect) -->
-                <div id="correctOptionsCol" class="hidden pt-1 border-t border-zinc-800/80 space-y-1.5">
+                <!-- Selectable Correct Options (always visible for auto-comparison) -->
+                <div id="correctOptionsCol" class="pt-1 border-t border-zinc-800/80 space-y-1.5">
                   <div class="text-[10px] font-bold text-emerald-400 uppercase tracking-wide text-center leading-tight">correct option</div>
                   <div class="grid grid-cols-4 gap-1.5">
                     <button type="button" data-qcorrect="A" class="q-correct-btn w-full py-2 md:py-1.5 rounded-lg text-xs font-bold text-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60 transition active:scale-95">A</button>
@@ -767,10 +1032,10 @@
                   <span id="currentQuestionNumberDisplay" class="font-mono text-2xl sm:text-3xl font-extrabold text-indigo-400">1</span>
                   <span id="extraTimeIndicator" class="hidden text-xs font-semibold uppercase tracking-wider text-amber-400">extra time...</span>
                 </div>
-              </div>
-
-              <div id="intervalTimerDisplay" class="font-mono text-5xl sm:text-7xl font-bold tracking-tight text-white">
-                03:00
+              <div class="flex justify-center">
+                <div id="intervalTimerDisplay" class="timer-display timer-style-classic text-5xl sm:text-7xl">
+                  03:00
+                </div>
               </div>
               <!-- Preset Intervals: 2, 3, 5 min -->
               <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
@@ -793,27 +1058,98 @@
                   Play
                 </button>
                 <button id="intervalStopBtn" type="button" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 rounded-xl text-sm font-bold bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 transition active:scale-95">
-                  Stop
+                  Reset
+                </button>
+              </div>
+              <!-- Check Your Answers trigger button -->
+              <div class="flex items-center justify-center pt-0.5">
+                <button id="checkAnswersBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 transition active:scale-95">
+                  ? check your answers
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Question-Count Adjustment Panel (Shown when Stop is clicked) -->
+        <!-- Question-Count Adjustment Panel (Shown only when "? check your answers" is clicked) -->
         <div id="adjustCountPanel" class="hidden p-4 sm:p-5 rounded-2xl bg-zinc-900/95 border border-amber-500/40 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h4 class="text-sm font-bold text-amber-300">Write the number of questions you were able to solve</h4>
-              <p id="adjustTargetName" class="text-xs text-zinc-400">Update solved questions for active target</p>
+              <h4 class="text-sm font-bold text-amber-300">Number of questions solved</h4>
+              <p id="adjustTargetName" class="text-xs text-zinc-400">Auto-counted from green &amp; red boxes</p>
             </div>
             <button id="closeAdjustBtn" type="button" class="text-xs text-zinc-400 hover:text-white px-2.5 py-1.5">Close</button>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <button id="adjustMinusBtn" type="button" class="px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">−1</button>
-            <input id="adjustExactInput" type="number" min="0" class="w-24 px-3 py-2.5 sm:py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-center font-mono text-white text-base sm:text-sm" />
-            <button id="adjustPlusBtn" type="button" class="px-4 py-2.5 sm:py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm">+1</button>
-            <button id="adjustSaveBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm">Save Count</button>
+
+          <!-- Read-only auto-calculated Solved count (Green + Red boxes) + Red box counter -->
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-zinc-400">Solved (locked):</span>
+              <input
+                id="adjustExactInput"
+                type="number"
+                readonly
+                disabled
+                class="w-20 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-center font-mono font-bold text-white text-base sm:text-sm cursor-not-allowed opacity-90"
+              />
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600/15 border border-emerald-500/40 text-emerald-300 font-semibold">
+                Green boxes: <span id="adjustGreenBoxesCount">0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-600/15 border border-rose-500/40 text-rose-300 font-semibold">
+                Red boxes: <span id="adjustRedBoxesCount">0</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Correct & Incorrect Questions Breakdown (capped by solved count) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Correct questions -->
+            <div class="p-3 rounded-xl bg-zinc-950/70 border border-emerald-500/30 space-y-2">
+              <label for="adjustCorrectInput" class="block text-xs font-bold text-emerald-400 uppercase tracking-wide">
+                Correct questions
+              </label>
+              <div class="flex items-center gap-2">
+                <button id="adjustCorrectMinusBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition active:scale-95">−1</button>
+                <input id="adjustCorrectInput" type="number" min="0" value="0" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-center font-mono text-white text-base sm:text-sm focus:outline-none focus:border-emerald-500" />
+                <button id="adjustCorrectPlusBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition active:scale-95">+1</button>
+              </div>
+            </div>
+
+            <!-- Incorrect questions -->
+            <div class="p-3 rounded-xl bg-zinc-950/70 border border-rose-500/30 space-y-2">
+              <label for="adjustIncorrectInput" class="block text-xs font-bold text-rose-300 uppercase tracking-wide">
+                Incorrect questions
+              </label>
+              <div class="flex items-center gap-2">
+                <button id="adjustIncorrectMinusBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition active:scale-95">−1</button>
+                <input id="adjustIncorrectInput" type="number" min="0" value="0" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-700 text-center font-mono text-white text-base sm:text-sm focus:outline-none focus:border-rose-500" />
+                <button id="adjustIncorrectPlusBtn" type="button" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition active:scale-95">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attempt to Correct / Incorrect Ratio -->
+          <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              <span>Attempt to Correct / Incorrect Ratio</span>
+              <span class="font-mono text-indigo-300">Attempted: <span id="adjustAttemptedCount">0</span></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+              <div class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2">
+                <span class="text-zinc-400">Attempt : Correct</span>
+                <span id="adjustAttemptCorrectRatio" class="font-bold text-emerald-400">0 : 0 (0%)</span>
+              </div>
+              <div class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2">
+                <span class="text-zinc-400">Attempt : Incorrect</span>
+                <span id="adjustAttemptIncorrectRatio" class="font-bold text-rose-300">0 : 0 (0%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="adjustSaveBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition active:scale-95">Save Count</button>
           </div>
         </div>
 
@@ -868,13 +1204,129 @@
           theoryMinutesDone: 0,
           questionsAttempted: 0,
           targets: [
-            { id: 't_p', subject: 'Physics', name: '', done: 0, total: 20, completed: false },
-            { id: 't_c', subject: 'Chemistry', name: '', done: 0, total: 20, completed: false },
-            { id: 't_m', subject: 'Maths', name: '', done: 0, total: 20, completed: false },
+            { id: 't_p', subject: 'Physics', name: '', done: 0, total: 20, completed: false, isTheory: false, qStart: null, qEnd: null, manualCountLocked: false },
+            { id: 't_c', subject: 'Chemistry', name: '', done: 0, total: 20, completed: false, isTheory: false, qStart: null, qEnd: null, manualCountLocked: false },
+            { id: 't_m', subject: 'Maths', name: '', done: 0, total: 20, completed: false, isTheory: false, qStart: null, qEnd: null, manualCountLocked: false },
           ],
           activeTargetId: null,
           prevTargetId: null,
         };
+      }
+
+      // Helper: get question range bounds [startQ, endQ] for a target
+      function getTargetQuestionBounds(target) {
+        if (!target || (target.total || 0) <= 0) {
+          return { startQ: 1, endQ: 0, totalQ: 0, hasRange: false };
+        }
+        const hasValidRange =
+          !target.manualCountLocked &&
+          Number.isInteger(target.qStart) &&
+          Number.isInteger(target.qEnd) &&
+          target.qStart >= 1 &&
+          target.qEnd >= target.qStart;
+        if (hasValidRange) {
+          return {
+            startQ: target.qStart,
+            endQ: target.qEnd,
+            totalQ: target.qEnd - target.qStart + 1,
+            hasRange: true,
+          };
+        }
+        const total = Math.max(1, target.total || 1);
+        return { startQ: 1, endQ: total, totalQ: total, hasRange: false };
+      }
+
+      // Helper: compute green, red, skipped, solved (green + red), and attempted counts within target bounds
+      function getTargetQuestionStats(target) {
+        if (!target || !target.qMeta) {
+          return { greenCount: 0, markedCorrectCount: 0, redCount: 0, yellowCount: 0, solvedCount: 0, attemptedCount: 0 };
+        }
+        const { startQ, endQ } = getTargetQuestionBounds(target);
+        let greenCount = 0;
+        let markedCorrectCount = 0;
+        let redCount = 0;
+        let yellowCount = 0;
+        for (let q = startQ; q <= endQ; q++) {
+          const meta = target.qMeta[q];
+          if (!meta) continue;
+          if (meta.status === 'answered') {
+            greenCount++;
+          } else if (meta.status === 'correct') {
+            greenCount++;
+            markedCorrectCount++;
+          } else if (meta.status === 'incorrect') {
+            redCount++;
+          } else if (meta.status === 'review') {
+            yellowCount++;
+          }
+        }
+        const solvedCount = greenCount + redCount;
+        const attemptedCount = solvedCount + yellowCount;
+        return { greenCount, markedCorrectCount, redCount, yellowCount, solvedCount, attemptedCount };
+      }
+
+      // Helper: refresh live Attempt : Correct and Attempt : Incorrect ratios inside the Stop panel
+      function updateAdjustRatios(stats) {
+        const attempted = Math.max(stats.attemptedCount, stats.solvedCount);
+        const correctVal = Math.max(0, parseInt(document.getElementById('adjustCorrectInput').value, 10) || 0);
+        const incorrectVal = Math.max(0, parseInt(document.getElementById('adjustIncorrectInput').value, 10) || 0);
+        const correctPct = attempted > 0 ? Math.round((correctVal / attempted) * 100) : 0;
+        const incorrectPct = attempted > 0 ? Math.round((incorrectVal / attempted) * 100) : 0;
+
+        document.getElementById('adjustAttemptedCount').textContent = attempted;
+        document.getElementById('adjustAttemptCorrectRatio').textContent = `${attempted} : ${correctVal} (${correctPct}%)`;
+        document.getElementById('adjustAttemptIncorrectRatio').textContent = `${attempted} : ${incorrectVal} (${incorrectPct}%)`;
+      }
+
+      // Helper: sync the read-only Solved count (green + red), Red box count, Correct/Incorrect fields, and ratios
+      function syncAdjustPanel(forceUpdateValue = false) {
+        const panel = document.getElementById('adjustCountPanel');
+        const sess = getCurrentSession();
+        const active = sess?.targets.find((t) => t.id === sess.activeTargetId && (t.total || 0) > 0);
+        if (!panel || !active) return 0;
+
+        const stats = getTargetQuestionStats(active);
+        const solvedInp = document.getElementById('adjustExactInput');
+        const correctInp = document.getElementById('adjustCorrectInput');
+        const incorrectInp = document.getElementById('adjustIncorrectInput');
+
+        document.getElementById('adjustTargetName').textContent = `Active target: ${active.name} • Solved = Green (${stats.greenCount}) + Red (${stats.redCount})`;
+        document.getElementById('adjustGreenBoxesCount').textContent = stats.greenCount;
+        document.getElementById('adjustRedBoxesCount').textContent = stats.redCount;
+        solvedInp.value = stats.solvedCount;
+
+        correctInp.max = stats.solvedCount;
+        incorrectInp.max = stats.solvedCount;
+
+        if (forceUpdateValue) {
+          const baseCorrect = stats.markedCorrectCount;
+          const baseIncorrect = stats.redCount;
+          const hasEvaluated = baseCorrect > 0 || baseIncorrect > 0;
+          let initCorrect = hasEvaluated
+            ? baseCorrect
+            : (Number.isInteger(active.correctCount) ? active.correctCount : 0);
+          let initIncorrect = hasEvaluated
+            ? baseIncorrect
+            : (Number.isInteger(active.incorrectCount) ? active.incorrectCount : 0);
+
+          initCorrect = Math.max(0, Math.min(stats.solvedCount, initCorrect));
+          initIncorrect = Math.max(0, Math.min(stats.solvedCount, initIncorrect));
+          if (initCorrect + initIncorrect > stats.solvedCount) {
+            initIncorrect = Math.max(0, stats.solvedCount - initCorrect);
+          }
+          correctInp.value = initCorrect;
+          incorrectInp.value = initIncorrect;
+        } else {
+          let cVal = Math.max(0, parseInt(correctInp.value, 10) || 0);
+          let iVal = Math.max(0, parseInt(incorrectInp.value, 10) || 0);
+          if (cVal > stats.solvedCount) cVal = stats.solvedCount;
+          if (cVal + iVal > stats.solvedCount) iVal = Math.max(0, stats.solvedCount - cVal);
+          correctInp.value = cVal;
+          incorrectInp.value = iVal;
+        }
+
+        updateAdjustRatios(stats);
+        return stats.solvedCount;
       }
 
       // Display helper: fallback to "Session - 24 Dec 2026" when name is blank
@@ -1045,6 +1497,111 @@
         const m = Math.floor(s / 60);
         const rem = s % 60;
         return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      // Timer Number Style Configuration & Helpers (controlled from Top Bar)
+      const TIMER_STYLE_STORAGE_KEY = 'studySystemPt2_timerStyle';
+      const TIMER_STYLES = [
+        { id: 'classic', label: 'Classic', desc: 'Clean modern monospace' },
+        { id: 'neon', label: 'Neon Glow', desc: 'Futuristic glowing digits' },
+        { id: 'digital', label: 'Digital LED', desc: 'Crisp LCD timer display' },
+        { id: 'flip', label: 'Flip Clock', desc: 'Split mechanical clock tiles' },
+        { id: 'pixel', label: 'Retro Pixel', desc: 'Bold arcade-style numbers' },
+        { id: 'minimal', label: 'Minimal Serif', desc: 'Calm editorial typography' },
+      ];
+      let currentTimerStyle = 'classic';
+
+      function getTimerStyleClass(styleId) {
+        const valid = TIMER_STYLES.some((s) => s.id === styleId) ? styleId : 'classic';
+        return `timer-style-${valid}`;
+      }
+
+      // Render formatted time string into any timer display element using the active style
+      function renderTimerDisplay(elOrId, formattedTime, overrideStyleId = null) {
+        const el = typeof elOrId === 'string' ? document.getElementById(elOrId) : elOrId;
+        if (!el) return;
+        const styleId = overrideStyleId || currentTimerStyle;
+        const sizeClass = el.dataset.previewSize || 'text-5xl sm:text-7xl';
+        el.className = `timer-display ${getTimerStyleClass(styleId)} ${sizeClass}`;
+        if (styleId === 'flip') {
+          el.innerHTML = String(formattedTime)
+            .split('')
+            .map((ch) =>
+              ch === ':'
+                ? '<span class="flip-colon">:</span>'
+                : `<span class="flip-digit">${escapeHtml(ch)}</span>`
+            )
+            .join('');
+        } else {
+          el.textContent = formattedTime;
+        }
+      }
+
+      function renderTimerStyleModal() {
+        const grid = document.getElementById('timerStyleGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        TIMER_STYLES.forEach((style) => {
+          const isSelected = style.id === currentTimerStyle;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `p-4 rounded-2xl border text-left space-y-3 transition active:scale-[0.98] flex flex-col justify-between ${
+            isSelected
+              ? 'bg-indigo-600/20 border-indigo-400 ring-2 ring-indigo-500/40'
+              : 'bg-zinc-950/70 border-zinc-800 hover:border-zinc-600'
+          }`;
+
+          const headerRow = document.createElement('div');
+          headerRow.className = 'flex items-center justify-between gap-2 w-full';
+          headerRow.innerHTML = `
+            <div>
+              <div class="text-sm font-bold text-white">${style.label}</div>
+              <div class="text-[11px] text-zinc-400">${style.desc}</div>
+            </div>
+            ${isSelected ? '<span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-400/50">Active</span>' : ''}
+          `;
+
+          const previewWrap = document.createElement('div');
+          previewWrap.className = 'w-full py-3 px-2 rounded-xl bg-zinc-900/90 border border-zinc-800/80 flex items-center justify-center min-h-[68px] overflow-hidden';
+
+          const previewClock = document.createElement('div');
+          previewClock.dataset.previewSize = style.id === 'pixel' ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl';
+          renderTimerDisplay(previewClock, '03:00', style.id);
+          previewWrap.appendChild(previewClock);
+
+          card.appendChild(headerRow);
+          card.appendChild(previewWrap);
+          card.addEventListener('click', () => {
+            applyTimerStyle(style.id, true);
+            showToast(`Timer style set to ${style.label}`);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function applyTimerStyle(styleId, persist = true) {
+        const found = TIMER_STYLES.find((s) => s.id === styleId) || TIMER_STYLES[0];
+        currentTimerStyle = found.id;
+
+        const btnLabel = document.getElementById('timerStyleBtnLabel');
+        if (btnLabel) {
+          btnLabel.textContent = `TIMER: ${found.label.toUpperCase()}`;
+        }
+
+        renderTimerDisplay('theoryTimerDisplay', formatMMSS(theoryRemainingSec));
+        renderTimerDisplay(
+          'intervalTimerDisplay',
+          isRedFlashPhase ? formatMMSS(redFlashRemainingSec) : formatMMSS(intervalRemainingSec)
+        );
+        renderTimerStyleModal();
+
+        if (persist) {
+          try {
+            localStorage.setItem(TIMER_STYLE_STORAGE_KEY, currentTimerStyle);
+          } catch {
+            // Ignore storage errors
+          }
+        }
       }
 
       // Stop all running timers cleanly
@@ -1292,7 +1849,16 @@
           const card = document.createElement('div');
           card.className = 'p-5 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4';
 
-          const targetRowsHtml = subjectTargets.map((target) => `
+          const targetRowsHtml = subjectTargets.map((target) => {
+            const isLocked = Boolean(target.manualCountLocked);
+            const isTheory = Boolean(target.isTheory) || (target.total || 0) === 0;
+            const qStartVal = !isLocked && Number.isInteger(target.qStart) ? target.qStart : '';
+            const qEndVal = !isLocked && Number.isInteger(target.qEnd) ? target.qEnd : '';
+            const rangeInputClass = isLocked
+              ? 'w-16 px-2 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-center font-mono text-base sm:text-xs text-zinc-500 opacity-45 cursor-not-allowed'
+              : 'w-16 px-2 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-center font-mono text-base sm:text-xs text-zinc-100 focus:outline-none focus:border-indigo-500';
+
+            return `
             <div class="space-y-2.5 p-3 rounded-xl bg-zinc-950/60 border border-zinc-800/80">
               <!-- Blank Target Input + 1-click Clear button directly on right side -->
               <div class="flex items-center gap-2">
@@ -1312,12 +1878,54 @@
                 </button>
               </div>
 
-              <!-- Question Goal Count -->
+              <!-- Question [ ] to [ ] Range Selector (blank, no placeholders) -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <label class="text-xs text-zinc-400 font-medium">Question</label>
+                    ${isLocked ? `
+                      <button
+                        type="button"
+                        data-unlock-range="${target.id}"
+                        class="text-[10px] text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2 transition"
+                      >
+                        Use range
+                      </button>
+                    ` : ''}
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      type="number"
+                      min="1"
+                      max="9999"
+                      data-target-qstart="${target.id}"
+                      value="${qStartVal}"
+                      ${isLocked ? 'disabled' : ''}
+                      class="${rangeInputClass}"
+                    />
+                    <span class="text-xs text-zinc-500 font-medium">to</span>
+                    <input
+                      type="number"
+                      min="1"
+                      max="9999"
+                      data-target-qend="${target.id}"
+                      value="${qEndVal}"
+                      ${isLocked ? 'disabled' : ''}
+                      class="${rangeInputClass}"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Question Goal Count (0 = Theory) -->
               <div class="flex items-center justify-between gap-2">
-                <label class="text-xs text-zinc-400 font-medium">Question count</label>
+                <div class="flex items-center gap-2">
+                  <label class="text-xs text-zinc-400 font-medium">Question count</label>
+                  ${isTheory ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">Theory</span>' : ''}
+                </div>
                 <input
                   type="number"
-                  min="1"
+                  min="0"
                   max="500"
                   data-target-total="${target.id}"
                   value="${target.total}"
@@ -1325,7 +1933,8 @@
                 />
               </div>
             </div>
-          `).join('');
+          `;
+          }).join('');
 
           card.innerHTML = `
             <div class="flex items-center justify-between">
@@ -1371,16 +1980,154 @@
           });
         });
 
+        // Question (x) to (y) range listeners
+        function handleRangeInputLive(tid) {
+          const startInp = container.querySelector(`[data-target-qstart="${tid}"]`);
+          const endInp = container.querySelector(`[data-target-qend="${tid}"]`);
+          const totalInp = container.querySelector(`[data-target-total="${tid}"]`);
+          if (!startInp || !endInp || !totalInp) return;
+          const rawX = startInp.value.trim();
+          const rawY = endInp.value.trim();
+          if (!rawX || !rawY) return;
+          const x = parseInt(rawX, 10);
+          const y = parseInt(rawY, 10);
+          if (Number.isInteger(x) && Number.isInteger(y) && x >= 1 && y >= x) {
+            totalInp.value = y - x + 1;
+          }
+        }
+
+        function handleRangeCommit(tid) {
+          const startInp = container.querySelector(`[data-target-qstart="${tid}"]`);
+          const endInp = container.querySelector(`[data-target-qend="${tid}"]`);
+          if (!startInp || !endInp) return;
+          const rawX = startInp.value.trim();
+          const rawY = endInp.value.trim();
+
+          if (!rawX && !rawY) {
+            commitChange((st) => {
+              const s = st.sessions.find((x) => x.id === st.currentSessionId);
+              const t = s?.targets.find((x) => x.id === tid);
+              if (t) {
+                t.qStart = null;
+                t.qEnd = null;
+                t.manualCountLocked = false;
+              }
+            });
+            return;
+          }
+
+          const parsedX = rawX ? Math.max(1, parseInt(rawX, 10) || 0) : null;
+          const parsedY = rawY ? Math.max(1, parseInt(rawY, 10) || 0) : null;
+
+          if (parsedX && !parsedY) {
+            commitChange((st) => {
+              const s = st.sessions.find((x) => x.id === st.currentSessionId);
+              const t = s?.targets.find((x) => x.id === tid);
+              if (t) {
+                t.qStart = parsedX;
+                t.qEnd = null;
+                t.manualCountLocked = false;
+              }
+            }, { render: false });
+            return;
+          }
+
+          if (!parsedX && parsedY) {
+            commitChange((st) => {
+              const s = st.sessions.find((x) => x.id === st.currentSessionId);
+              const t = s?.targets.find((x) => x.id === tid);
+              if (t) {
+                t.qStart = null;
+                t.qEnd = parsedY;
+                t.manualCountLocked = false;
+              }
+            }, { render: false });
+            return;
+          }
+
+          if (parsedX && parsedY) {
+            let finalX = parsedX;
+            let finalY = parsedY;
+            if (finalY < finalX) {
+              finalY = finalX;
+              showToast('End question (y) cannot be less than start question (x)');
+            }
+            const count = finalY - finalX + 1;
+            commitChange((st) => {
+              const s = st.sessions.find((x) => x.id === st.currentSessionId);
+              const t = s?.targets.find((x) => x.id === tid);
+              if (t) {
+                t.qStart = finalX;
+                t.qEnd = finalY;
+                t.total = count;
+                t.isTheory = false;
+                t.manualCountLocked = false;
+                if (t.done > count) t.done = count;
+              }
+            });
+          }
+        }
+
+        container.querySelectorAll('[data-target-qstart]').forEach((input) => {
+          const tid = input.getAttribute('data-target-qstart');
+          input.addEventListener('input', () => handleRangeInputLive(tid));
+          input.addEventListener('change', () => handleRangeCommit(tid));
+        });
+
+        container.querySelectorAll('[data-target-qend]').forEach((input) => {
+          const tid = input.getAttribute('data-target-qend');
+          input.addEventListener('input', () => handleRangeInputLive(tid));
+          input.addEventListener('change', () => handleRangeCommit(tid));
+        });
+
+        container.querySelectorAll('[data-unlock-range]').forEach((btn) => {
+          const tid = btn.getAttribute('data-unlock-range');
+          btn.addEventListener('click', () => {
+            commitChange((st) => {
+              const s = st.sessions.find((x) => x.id === st.currentSessionId);
+              const t = s?.targets.find((x) => x.id === tid);
+              if (t) {
+                t.manualCountLocked = false;
+                t.qStart = null;
+                t.qEnd = null;
+              }
+            });
+          });
+        });
+
         container.querySelectorAll('[data-target-total]').forEach((input) => {
           const tid = input.getAttribute('data-target-total');
+          input.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            if (Number.isInteger(val) && val >= 0) {
+              const startInp = container.querySelector(`[data-target-qstart="${tid}"]`);
+              const endInp = container.querySelector(`[data-target-qend="${tid}"]`);
+              [startInp, endInp].forEach((el) => {
+                if (!el) return;
+                el.value = '';
+                el.disabled = true;
+                el.className = 'w-16 px-2 py-2 sm:py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-center font-mono text-base sm:text-xs text-zinc-500 opacity-45 cursor-not-allowed';
+              });
+            }
+          });
           input.addEventListener('change', (e) => {
-            const num = Math.max(1, parseInt(e.target.value, 10) || 1);
+            const parsed = parseInt(e.target.value, 10);
+            const num = Number.isInteger(parsed) && parsed >= 0 ? Math.min(500, parsed) : 0;
             commitChange((st) => {
               const s = st.sessions.find((x) => x.id === st.currentSessionId);
               const t = s?.targets.find((x) => x.id === tid);
               if (t) {
                 t.total = num;
-                if (t.done > num) t.done = num;
+                t.manualCountLocked = true;
+                t.qStart = null;
+                t.qEnd = null;
+                if (num === 0) {
+                  t.isTheory = true;
+                  t.done = 0;
+                } else {
+                  t.isTheory = false;
+                  if (t.done > num) t.done = num;
+                }
               }
             });
           });
@@ -1399,6 +2146,10 @@
                 done: 0,
                 total: 20,
                 completed: false,
+                isTheory: false,
+                qStart: null,
+                qEnd: null,
+                manualCountLocked: false,
               });
             });
           });
@@ -1473,7 +2224,7 @@
       }
 
       function renderTheoryPanel() {
-        document.getElementById('theoryTimerDisplay').textContent = formatMMSS(theoryRemainingSec);
+        renderTimerDisplay('theoryTimerDisplay', formatMMSS(theoryRemainingSec));
         document.getElementById('theoryStartPauseBtn').textContent = theoryRunning ? 'Pause Timer' : 'Start Timer';
 
         document.querySelectorAll('.theory-preset-btn').forEach((btn) => {
@@ -1485,48 +2236,60 @@
           }`;
         });
 
-        // Hide untitled theory boxes
+        // Show only titled theory targets (question count === 0)
         const sess = getCurrentSession();
         const grid = document.getElementById('theoryTargetsGrid');
         grid.innerHTML = '';
-        const titled = sess.targets.filter((t) => t.name.trim().length > 0);
+        const theoryTargets = sess.targets.filter(
+          (t) => t.name.trim().length > 0 && (Boolean(t.isTheory) || (t.total || 0) === 0)
+        );
 
-        if (titled.length === 0) {
-          grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 text-xs text-zinc-400">No titled targets yet. Go back to targets to type your topics.</div>`;
+        if (theoryTargets.length === 0) {
+          grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 text-xs text-zinc-400">No theory targets in this session. Set a target's question count to 0 in Target Setup to mark it as Theory.</div>`;
           return;
         }
 
-        titled.forEach((t) => {
+        theoryTargets.forEach((t) => {
           const box = document.createElement('div');
-          box.className = `p-4 rounded-xl border bg-zinc-900 ${t.completed ? 'border-emerald-500/40 opacity-70' : 'border-zinc-800'}`;
-          box.innerHTML = `<div class="text-sm font-semibold ${t.completed ? 'line-through text-zinc-400' : 'text-zinc-100'}">${escapeHtml(t.name)}</div>`;
+          box.className = `p-4 rounded-xl border bg-zinc-900 flex items-center justify-between gap-2 ${
+            t.completed ? 'border-emerald-500/40 opacity-70' : 'border-indigo-500/50'
+          }`;
+          box.innerHTML = `
+            <div class="text-sm font-semibold truncate ${t.completed ? 'line-through text-zinc-400' : 'text-zinc-100'}">${escapeHtml(t.name)}</div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">Theory</span>
+          `;
           grid.appendChild(box);
         });
       }
 
       function renderQuestionsPanel() {
         const sess = getCurrentSession();
-        const titled = sess.targets.filter((t) => t.name.trim().length > 0);
+        const questionTargets = sess.targets.filter((t) => t.name.trim().length > 0 && (t.total || 0) > 0);
 
-        // Live done / remaining counters
-        const totalDone = titled.reduce((a, t) => a + (t.done || 0), 0);
-        const totalGoal = titled.reduce((a, t) => a + (t.total || 0), 0);
+        // Live done / remaining counters (strictly question targets only)
+        const totalDone = questionTargets.reduce((a, t) => a + (t.done || 0), 0);
+        const totalGoal = questionTargets.reduce((a, t) => a + (t.total || 0), 0);
         document.getElementById('totalDoneCounter').textContent = totalDone;
         document.getElementById('totalRemainingCounter').textContent = Math.max(0, totalGoal - totalDone);
         document.getElementById('totalAttemptedCounter').textContent = sess.questionsAttempted || 0;
-        // Ensure activeTargetId points to a titled target if available
-        const activeTarget = titled.find((t) => t.id === sess.activeTargetId) || titled[0] || null;
-        if (activeTarget && sess.activeTargetId !== activeTarget.id) {
-          sess.activeTargetId = activeTarget.id;
+
+        // Ensure activeTargetId points to a valid question target (never a Theory target)
+        const activeTarget = questionTargets.find((t) => t.id === sess.activeTargetId) || questionTargets[0] || null;
+        if (activeTarget) {
+          if (sess.activeTargetId !== activeTarget.id) {
+            sess.activeTargetId = activeTarget.id;
+          }
+        } else {
+          sess.activeTargetId = null;
         }
 
         document.getElementById('activeTargetBadge').textContent = activeTarget
           ? `${activeTarget.name} (${activeTarget.done}/${activeTarget.total})`
           : 'None selected';
 
-        // Two-way previous target reswitch button
+        // Two-way previous target reswitch button (strictly question targets)
         const prevBtn = document.getElementById('switchPrevTargetBtn');
-        const prevTarget = titled.find((t) => t.id === sess.prevTargetId && t.id !== sess.activeTargetId);
+        const prevTarget = questionTargets.find((t) => t.id === sess.prevTargetId && t.id !== sess.activeTargetId);
         if (prevTarget) {
           prevBtn.classList.remove('hidden');
           prevBtn.textContent = `⇄ Switch back to: ${prevTarget.name}`;
@@ -1534,15 +2297,16 @@
           prevBtn.classList.add('hidden');
         }
 
-        // Render selectable target boxes WITHOUT PCM labels
+        // Render selectable target boxes WITHOUT PCM labels (strictly question targets)
         const grid = document.getElementById('questionsTargetsGrid');
         grid.innerHTML = '';
 
-        if (titled.length === 0) {
-          grid.innerHTML = `<div class="col-span-full p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 text-sm text-zinc-400">No targets entered yet. Click "Back to Targets" to add them.</div>`;
+        if (questionTargets.length === 0) {
+          grid.innerHTML = `<div class="col-span-full p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 text-sm text-zinc-400">No question targets in this session. Switch to Theory mode or add a target with question count &gt; 0.</div>`;
         } else {
-          titled.forEach((t) => {
+          questionTargets.forEach((t) => {
             const isActive = activeTarget && t.id === activeTarget.id;
+            const tBounds = getTargetQuestionBounds(t);
             const box = document.createElement('button');
             box.type = 'button';
             box.className = `p-4 rounded-2xl border text-left transition active:scale-[0.98] ${
@@ -1552,9 +2316,12 @@
             }`;
             box.innerHTML = `
               <div class="flex items-center justify-between gap-2">
-                <span class="text-sm sm:text-base font-bold truncate ${t.completed ? 'line-through text-zinc-400' : 'text-white'}">
-                  ${escapeHtml(t.name)}
-                </span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-sm sm:text-base font-bold truncate ${t.completed ? 'line-through text-zinc-400' : 'text-white'}">
+                    ${escapeHtml(t.name)}
+                  </span>
+                  ${tBounds.hasRange ? `<span class="shrink-0 font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-950/80 border border-zinc-800 text-zinc-400">Q${tBounds.startQ}–${tBounds.endQ}</span>` : ''}
+                </div>
                 <span class="shrink-0 font-mono text-sm font-bold ${isActive ? 'text-indigo-300' : 'text-zinc-300'}">
                   ${t.done}/${t.total}
                 </span>
@@ -1571,6 +2338,10 @@
               if (s_checkActiveTargetId() === t.id) {
                 return;
               }
+              const nextBounds = getTargetQuestionBounds(t);
+              currentQuestionNumber = nextBounds.startQ;
+              timerQuestionNumber = nextBounds.startQ;
+              document.getElementById('adjustCountPanel').classList.add('hidden');
               commitChange((st) => {
                 const s = st.sessions.find((x) => x.id === st.currentSessionId);
                 const targetObj = s?.targets.find((x) => x.id === t.id);
@@ -1593,19 +2364,25 @@
               : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-zinc-200'
           }`;
         });
+        renderTimerDisplay(
+          'intervalTimerDisplay',
+          isRedFlashPhase ? formatMMSS(redFlashRemainingSec) : formatMMSS(intervalRemainingSec)
+        );
 
-        document.getElementById('intervalTimerDisplay').textContent = isRedFlashPhase
-          ? formatMMSS(redFlashRemainingSec)
-          : formatMMSS(intervalRemainingSec);
-
-        // Render non-selectable 5-per-row question numbers grid
+        // Render selectable 5-per-row question numbers grid (range-aware)
         const qGrid = document.getElementById('questionNumbersGrid');
-        const totalQuestionsForGrid = activeTarget ? Math.max(1, activeTarget.total || 1) : 0;
+        const activeBounds = activeTarget ? getTargetQuestionBounds(activeTarget) : { startQ: 1, endQ: 0, totalQ: 0, hasRange: false };
+        const { startQ, endQ, totalQ: totalQuestionsForGrid } = activeBounds;
         if (totalQuestionsForGrid > 0) {
-          if (currentQuestionNumber < 1) currentQuestionNumber = 1;
-          if (currentQuestionNumber > totalQuestionsForGrid) currentQuestionNumber = totalQuestionsForGrid;
+          if (currentQuestionNumber < startQ || currentQuestionNumber > endQ) {
+            currentQuestionNumber = startQ;
+          }
+          if (!intervalRunning && (timerQuestionNumber < startQ || timerQuestionNumber > endQ)) {
+            timerQuestionNumber = startQ;
+          }
         } else {
           currentQuestionNumber = 1;
+          if (!intervalRunning) timerQuestionNumber = 1;
         }
 
         const qNumDisplay = document.getElementById('currentQuestionNumberDisplay');
@@ -1620,7 +2397,7 @@
         if (qGrid) {
           qGrid.innerHTML = '';
           const qMetaMap = (activeTarget && activeTarget.qMeta) ? activeTarget.qMeta : {};
-          for (let q = 1; q <= totalQuestionsForGrid; q++) {
+          for (let q = startQ; q <= endQ; q++) {
             const cell = document.createElement('button');
             cell.type = 'button';
             const isSelected = q === currentQuestionNumber;
@@ -1675,7 +2452,7 @@
           }
         }
 
-        // Render Per-Question Options Panel (A B C D + Status buttons)
+        // Render Per-Question Options Panel (Marked Answer + Glowing Correct/Incorrect + Correct Option selector)
         const optPanel = document.getElementById('questionOptionsPanel');
         const optQNum = document.getElementById('optionsPanelQNum');
         if (optPanel) {
@@ -1692,6 +2469,9 @@
               } else if (meta.typedAnswer && meta.typedAnswer.trim()) {
                 markedDisplay.textContent = meta.typedAnswer.trim();
                 markedDisplay.className = 'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs font-bold text-amber-300 min-h-[28px] break-words';
+              } else if (meta.status === 'review' || meta.skipped) {
+                markedDisplay.textContent = 'Skipped';
+                markedDisplay.className = 'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-amber-500/30 font-mono text-xs font-bold text-amber-300 min-h-[28px] break-words';
               } else {
                 markedDisplay.textContent = 'None';
                 markedDisplay.className = 'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-xs font-medium text-zinc-500 min-h-[28px] break-words';
@@ -1701,46 +2481,40 @@
             const correctOpts = Array.isArray(meta.correctOptions) ? meta.correctOptions : [];
             const correctTypedInp = document.getElementById('correctTypedAnswerInput');
             if (correctCol) {
-              if (meta.status === 'incorrect') {
-                correctCol.classList.remove('hidden');
-                correctCol.querySelectorAll('.q-correct-btn').forEach((btn) => {
-                  const opt = btn.getAttribute('data-qcorrect');
-                  const active = correctOpts.includes(opt);
-                  btn.className = `q-correct-btn w-full py-1.5 rounded-lg text-xs font-bold text-center border transition active:scale-95 ${
-                    active
-                      ? 'border-emerald-400 bg-emerald-600/35 text-emerald-100 shadow-sm'
-                      : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60'
-                  }`;
-                });
-                if (correctTypedInp) {
-                  const hasCorrectOpts = correctOpts.length > 0;
-                  correctTypedInp.value = hasCorrectOpts ? '' : (meta.correctTypedAnswer || '');
-                  correctTypedInp.disabled = hasCorrectOpts;
-                  correctTypedInp.placeholder = hasCorrectOpts ? 'Option selected' : 'Integer answer...';
-                  correctTypedInp.className = hasCorrectOpts
-                    ? 'w-full px-2.5 py-1.5 rounded-lg bg-zinc-950/50 border border-zinc-800 text-zinc-500 font-mono text-xs text-center cursor-not-allowed opacity-60'
-                    : 'w-full px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-xs text-center focus:outline-none focus:border-emerald-500';
-                }
-              } else {
-                correctCol.classList.add('hidden');
+              correctCol.classList.remove('hidden');
+              correctCol.querySelectorAll('.q-correct-btn').forEach((btn) => {
+                const opt = btn.getAttribute('data-qcorrect');
+                const active = correctOpts.includes(opt);
+                btn.className = `q-correct-btn w-full py-2 md:py-1.5 rounded-lg text-xs font-bold text-center border transition active:scale-95 ${
+                  active
+                    ? 'border-emerald-400 bg-emerald-600/35 text-emerald-100 shadow-sm'
+                    : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-emerald-500/60'
+                }`;
+              });
+              if (correctTypedInp) {
+                const hasCorrectOpts = correctOpts.length > 0;
+                correctTypedInp.value = hasCorrectOpts ? '' : (meta.correctTypedAnswer || '');
+                correctTypedInp.disabled = hasCorrectOpts;
+                correctTypedInp.placeholder = hasCorrectOpts ? 'Option selected' : 'Integer answer...';
+                correctTypedInp.className = hasCorrectOpts
+                  ? 'w-full px-2.5 py-2 md:py-1.5 rounded-lg bg-zinc-950/50 border border-zinc-800 text-zinc-500 font-mono text-base md:text-xs text-center cursor-not-allowed opacity-60'
+                  : 'w-full px-2.5 py-2 md:py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white font-mono text-base md:text-xs text-center focus:outline-none focus:border-emerald-500';
               }
             }
+            // Non-interactable glowing status indicators
             const correctBtn = document.getElementById('markCorrectBtn');
             const incorrectBtn = document.getElementById('markIncorrectBtn');
             if (correctBtn) {
+              correctBtn.disabled = true;
               correctBtn.className = meta.status === 'correct'
-                ? 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-emerald-400 bg-emerald-600 text-white shadow transition active:scale-95'
-                : 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-emerald-500/40 bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-300 transition active:scale-95';
+                ? 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-emerald-400 bg-emerald-600 text-white shadow-[0_0_18px_rgba(16,185,129,0.75)] ring-2 ring-emerald-400/60 pointer-events-none select-none cursor-default transition-all duration-300'
+                : 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-zinc-800 bg-zinc-900/60 text-zinc-500 opacity-50 pointer-events-none select-none cursor-default transition-all duration-300';
             }
             if (incorrectBtn) {
+              incorrectBtn.disabled = true;
               incorrectBtn.className = meta.status === 'incorrect'
-                ? 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-rose-400 bg-rose-600 text-white shadow transition active:scale-95'
-                : 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95';
-            }
-            if (incorrectBtn) {
-              incorrectBtn.className = meta.status === 'incorrect'
-                ? 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-rose-400 bg-rose-600 text-white shadow transition active:scale-95'
-                : 'w-full px-2 py-1.5 rounded-lg text-[11px] font-bold border border-rose-500/40 bg-rose-600/15 hover:bg-rose-600/30 text-rose-300 transition active:scale-95';
+                ? 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-rose-400 bg-rose-600 text-white shadow-[0_0_18px_rgba(244,63,94,0.75)] ring-2 ring-rose-400/60 pointer-events-none select-none cursor-default transition-all duration-300'
+                : 'w-full px-2 py-2.5 md:py-1.5 rounded-lg text-xs md:text-[11px] font-bold border border-zinc-800 bg-zinc-900/60 text-zinc-500 opacity-50 pointer-events-none select-none cursor-default transition-all duration-300';
             }
           } else {
             optPanel.classList.add('hidden');
@@ -1836,6 +2610,19 @@
       document.getElementById('whyUseThisModal').addEventListener('click', (e) => {
         if (e.target.id === 'whyUseThisModal') {
           document.getElementById('whyUseThisModal').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('timerStyleBtn').addEventListener('click', () => {
+        renderTimerStyleModal();
+        document.getElementById('timerStyleModal').classList.remove('hidden');
+      });
+      document.getElementById('closeTimerStyleBtn').addEventListener('click', () => {
+        document.getElementById('timerStyleModal').classList.add('hidden');
+      });
+      document.getElementById('timerStyleModal').addEventListener('click', (e) => {
+        if (e.target.id === 'timerStyleModal') {
+          document.getElementById('timerStyleModal').classList.add('hidden');
         }
       });
 
@@ -1960,8 +2747,8 @@
 
       function openAnswerModalForQuestion(qNum) {
         const curSess = getCurrentSession();
-        const titled = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0) : [];
-        const activeTarget = titled.find((t) => t.id === curSess?.activeTargetId) || titled[0] || null;
+        const questionTargets = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0 && (t.total || 0) > 0) : [];
+        const activeTarget = questionTargets.find((t) => t.id === curSess?.activeTargetId) || questionTargets[0] || null;
         const meta = (activeTarget && activeTarget.qMeta && activeTarget.qMeta[qNum]) || { options: [], typedAnswer: '', status: null };
         const selectedOpts = Array.isArray(meta.options) ? meta.options : [];
         const hasAnyAnswer = selectedOpts.length > 0 || (meta.typedAnswer && meta.typedAnswer.trim().length > 0);
@@ -2028,6 +2815,12 @@
           renderQuestionsPanel();
           return;
         }
+        const curSess = getCurrentSession();
+        const questionTargets = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0 && (t.total || 0) > 0) : [];
+        if (questionTargets.length === 0) {
+          showToast('No question targets available. Switch to Theory mode or add a target with question count > 0.', 2800);
+          return;
+        }
         document.getElementById('adjustCountPanel').classList.add('hidden');
         if (!isExtraTime) {
           timerQuestionNumber = currentQuestionNumber;
@@ -2042,7 +2835,7 @@
         intervalTimerId = setInterval(() => {
           if (!isRedFlashPhase) {
             intervalRemainingSec--;
-            document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+            renderTimerDisplay('intervalTimerDisplay', formatMMSS(intervalRemainingSec));
             if (intervalRemainingSec <= 0) {
               playSingleBeep();
               isRedFlashPhase = true;
@@ -2136,18 +2929,19 @@
           if (!t.qMeta) t.qMeta = {};
           if (!t.qMeta[skippedQNum]) t.qMeta[skippedQNum] = { options: [], correctOptions: [], typedAnswer: '', status: null };
           t.qMeta[skippedQNum].status = 'review';
+          t.qMeta[skippedQNum].skipped = true;
         }, { render: false });
 
         isRedFlashPhase = false;
         isExtraTime = false;
         extraTimeUsedForCurrentQ = false;
-        const titled = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0) : [];
-        const activeTarget = titled.find((t) => t.id === curSess?.activeTargetId) || titled[0] || null;
-        const totalQ = activeTarget ? Math.max(1, activeTarget.total || 1) : 1;
-        const isLastQuestion = skippedQNum >= totalQ;
+        const questionTargets = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0 && (t.total || 0) > 0) : [];
+        const activeTarget = questionTargets.find((t) => t.id === curSess?.activeTargetId) || questionTargets[0] || null;
+        const { endQ } = getTargetQuestionBounds(activeTarget);
+        const isLastQuestion = skippedQNum >= endQ;
         document.getElementById('redAlertOverlay').classList.add('hidden');
         intervalRemainingSec = getIntervalDurationSec();
-        document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+        renderTimerDisplay('intervalTimerDisplay', formatMMSS(intervalRemainingSec));
         if (isLastQuestion) {
           stopAllTimers();
           renderQuestionsPanel();
@@ -2173,20 +2967,21 @@
           if (!t.qMeta[finishedQNum]) t.qMeta[finishedQNum] = { options: [], correctOptions: [], typedAnswer: '', status: null };
           const meta = t.qMeta[finishedQNum];
           const hasAnswer = (Array.isArray(meta.options) && meta.options.length > 0) || (meta.typedAnswer && meta.typedAnswer.trim().length > 0);
-          meta.status = hasAnswer ? 'answered' : 'review';
+          meta.skipped = !hasAnswer;
+          meta.status = evaluateQuestionStatus(meta);
         }, { render: false });
 
         isRedFlashPhase = false;
         isExtraTime = false;
         extraTimeUsedForCurrentQ = false;
         const curSess = getCurrentSession();
-        const titled = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0) : [];
-        const activeTarget = titled.find((t) => t.id === curSess?.activeTargetId) || titled[0] || null;
-        const totalQ = activeTarget ? Math.max(1, activeTarget.total || 1) : 1;
-        const isLastQuestion = finishedQNum >= totalQ;
+        const questionTargets = curSess ? curSess.targets.filter((t) => t.name.trim().length > 0 && (t.total || 0) > 0) : [];
+        const activeTarget = questionTargets.find((t) => t.id === curSess?.activeTargetId) || questionTargets[0] || null;
+        const { endQ } = getTargetQuestionBounds(activeTarget);
+        const isLastQuestion = finishedQNum >= endQ;
         document.getElementById('redAlertOverlay').classList.add('hidden');
         intervalRemainingSec = getIntervalDurationSec();
-        document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+        renderTimerDisplay('intervalTimerDisplay', formatMMSS(intervalRemainingSec));
         if (isLastQuestion) {
           stopAllTimers();
           renderQuestionsPanel();
@@ -2211,10 +3006,11 @@
           extraTimeUsedForCurrentQ = true;
           intervalRemainingSec = extraSec;
           document.getElementById('redAlertOverlay').classList.add('hidden');
-          document.getElementById('intervalTimerDisplay').textContent = formatMMSS(intervalRemainingSec);
+          renderTimerDisplay('intervalTimerDisplay', formatMMSS(intervalRemainingSec));
           document.getElementById('intervalStartBtn').click();
         });
       });
+
       document.getElementById('sessionDateInput').addEventListener('change', (e) => {
         commitChange((st) => {
           const s = st.sessions.find((x) => x.id === st.currentSessionId);
@@ -2250,12 +3046,17 @@
           showToast('Stop the timer before switching targets');
           return;
         }
+        document.getElementById('adjustCountPanel').classList.add('hidden');
         commitChange((st) => {
           const s = st.sessions.find((x) => x.id === st.currentSessionId);
           if (s && s.prevTargetId) {
             const temp = s.activeTargetId;
             s.activeTargetId = s.prevTargetId;
             s.prevTargetId = temp;
+            const nextTarget = s.targets.find((x) => x.id === s.activeTargetId);
+            const nextBounds = getTargetQuestionBounds(nextTarget);
+            currentQuestionNumber = nextBounds.startQ;
+            timerQuestionNumber = nextBounds.startQ;
           }
         });
       });
@@ -2291,7 +3092,7 @@
           theoryRunning = true;
           theoryTimerId = setInterval(() => {
             theoryRemainingSec--;
-            document.getElementById('theoryTimerDisplay').textContent = formatMMSS(theoryRemainingSec);
+            renderTimerDisplay('theoryTimerDisplay', formatMMSS(theoryRemainingSec));
             if (theoryRemainingSec <= 0) {
               playSingleBeep();
               const completedMins = state.theoryMinutes;
@@ -2348,37 +3149,141 @@
       document.getElementById('intervalStopBtn').addEventListener('click', () => {
         stopAllTimers();
         intervalRemainingSec = getIntervalDurationSec();
-        const sess = getCurrentSession();
-        const active = sess.targets.find((t) => t.id === sess.activeTargetId);
-        if (active) {
-          document.getElementById('adjustTargetName').textContent = `Active target: ${active.name}`;
-          document.getElementById('adjustExactInput').value = active.done;
-          document.getElementById('adjustCountPanel').classList.remove('hidden');
-        }
         renderQuestionsPanel();
+        showToast('Timer reset');
       });
 
-      // Question-Count Adjustment Panel
+      document.getElementById('checkAnswersBtn').addEventListener('click', () => {
+        const panel = document.getElementById('adjustCountPanel');
+        const sess = getCurrentSession();
+        const active = sess?.targets.find((t) => t.id === sess.activeTargetId && (t.total || 0) > 0);
+        if (!active) {
+          showToast('No active question target to check');
+          return;
+        }
+        if (!panel.classList.contains('hidden')) {
+          panel.classList.add('hidden');
+          return;
+        }
+        syncAdjustPanel(true);
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      // Question-Count Adjustment Panel (Read-only Solved = Green + Red; Correct + Incorrect capped by Solved)
       document.getElementById('closeAdjustBtn').addEventListener('click', () => {
         document.getElementById('adjustCountPanel').classList.add('hidden');
       });
-      document.getElementById('adjustMinusBtn').addEventListener('click', () => {
-        const inp = document.getElementById('adjustExactInput');
+
+      function getActiveQuestionStatsForAdjust() {
+        const sess = getCurrentSession();
+        const active = sess?.targets.find((t) => t.id === sess.activeTargetId && (t.total || 0) > 0);
+        return { active, stats: getTargetQuestionStats(active) };
+      }
+
+      document.getElementById('adjustCorrectMinusBtn').addEventListener('click', () => {
+        const { stats } = getActiveQuestionStatsForAdjust();
+        const inp = document.getElementById('adjustCorrectInput');
         inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) - 1);
+        updateAdjustRatios(stats);
       });
-      document.getElementById('adjustPlusBtn').addEventListener('click', () => {
-        const inp = document.getElementById('adjustExactInput');
-        inp.value = (parseInt(inp.value, 10) || 0) + 1;
+
+      document.getElementById('adjustCorrectPlusBtn').addEventListener('click', () => {
+        const { stats } = getActiveQuestionStatsForAdjust();
+        const correctInp = document.getElementById('adjustCorrectInput');
+        const incorrectVal = Math.max(0, parseInt(document.getElementById('adjustIncorrectInput').value, 10) || 0);
+        const maxAllowed = Math.max(0, stats.solvedCount - incorrectVal);
+        const current = Math.max(0, parseInt(correctInp.value, 10) || 0);
+        if (current >= maxAllowed) {
+          correctInp.value = maxAllowed;
+          showToast(`Correct + Incorrect cannot exceed ${stats.solvedCount} solved question${stats.solvedCount === 1 ? '' : 's'}`);
+          updateAdjustRatios(stats);
+          return;
+        }
+        correctInp.value = current + 1;
+        updateAdjustRatios(stats);
       });
+
+      document.getElementById('adjustCorrectInput').addEventListener('input', (e) => {
+        const { stats } = getActiveQuestionStatsForAdjust();
+        const raw = e.target.value.trim();
+        if (raw === '') {
+          updateAdjustRatios(stats);
+          return;
+        }
+        const incorrectVal = Math.max(0, parseInt(document.getElementById('adjustIncorrectInput').value, 10) || 0);
+        const maxAllowed = Math.max(0, stats.solvedCount - incorrectVal);
+        const val = parseInt(raw, 10);
+        if (!Number.isInteger(val) || val < 0) {
+          e.target.value = 0;
+        } else if (val > maxAllowed) {
+          e.target.value = maxAllowed;
+          showToast(`Correct + Incorrect cannot exceed ${stats.solvedCount} solved question${stats.solvedCount === 1 ? '' : 's'}`);
+        }
+        updateAdjustRatios(stats);
+      });
+
+      document.getElementById('adjustIncorrectMinusBtn').addEventListener('click', () => {
+        const { stats } = getActiveQuestionStatsForAdjust();
+        const inp = document.getElementById('adjustIncorrectInput');
+        inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) - 1);
+        updateAdjustRatios(stats);
+      });
+
+      document.getElementById('adjustIncorrectPlusBtn').addEventListener('click', () => {
+        const { stats } = getActiveQuestionStatsForAdjust();
+        const incorrectInp = document.getElementById('adjustIncorrectInput');
+        const correctVal = Math.max(0, parseInt(document.getElementById('adjustCorrectInput').value, 10) || 0);
+        const maxAllowed = Math.max(0, stats.solvedCount - correctVal);
+        const current = Math.max(0, parseInt(incorrectInp.value, 10) || 0);
+        if (current >= maxAllowed) {
+          incorrectInp.value = maxAllowed;
+          showToast(`Correct + Incorrect cannot exceed ${stats.solvedCount} solved question${stats.solvedCount === 1 ? '' : 's'}`);
+          updateAdjustRatios(stats);
+          return;
+        }
+        incorrectInp.value = current + 1;
+        updateAdjustRatios(stats);
+      });
+
+      document.getElementById('adjustIncorrectInput').addEventListener('input', (e) => {
+        const { stats } = getActiveQuestionStatsForAdjust();
+        const raw = e.target.value.trim();
+        if (raw === '') {
+          updateAdjustRatios(stats);
+          return;
+        }
+        const correctVal = Math.max(0, parseInt(document.getElementById('adjustCorrectInput').value, 10) || 0);
+        const maxAllowed = Math.max(0, stats.solvedCount - correctVal);
+        const val = parseInt(raw, 10);
+        if (!Number.isInteger(val) || val < 0) {
+          e.target.value = 0;
+        } else if (val > maxAllowed) {
+          e.target.value = maxAllowed;
+          showToast(`Correct + Incorrect cannot exceed ${stats.solvedCount} solved question${stats.solvedCount === 1 ? '' : 's'}`);
+        }
+        updateAdjustRatios(stats);
+      });
+
       document.getElementById('adjustSaveBtn').addEventListener('click', () => {
-        const val = Math.max(0, parseInt(document.getElementById('adjustExactInput').value, 10) || 0);
+        const { stats } = getActiveQuestionStatsForAdjust();
+        const solvedVal = stats.solvedCount;
+        const rawCorrect = Math.max(0, parseInt(document.getElementById('adjustCorrectInput').value, 10) || 0);
+        const rawIncorrect = Math.max(0, parseInt(document.getElementById('adjustIncorrectInput').value, 10) || 0);
+        const clampedCorrect = Math.min(solvedVal, rawCorrect);
+        const clampedIncorrect = Math.min(Math.max(0, solvedVal - clampedCorrect), rawIncorrect);
+
         commitChange((st) => {
           const s = st.sessions.find((x) => x.id === st.currentSessionId);
           const t = s?.targets.find((x) => x.id === s.activeTargetId);
-          if (t) t.done = Math.min(t.total, val);
+          if (t) {
+            t.done = Math.min(t.total, solvedVal);
+            t.correctCount = clampedCorrect;
+            t.incorrectCount = clampedIncorrect;
+          }
         });
         document.getElementById('adjustCountPanel').classList.add('hidden');
-        showToast('Question count updated');
+        showToast('Solved, Correct & Incorrect counts saved');
       });
 
       // Per-Question Options (A B C D multi-select) & Highlight Status Listeners
@@ -2401,81 +3306,157 @@
 
       document.querySelectorAll('.q-correct-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (!canMarkCorrectOrIncorrectForCurrentQuestion()) {
+            showToast('First solve or skip the question, then select the correct option', 3000);
+            return;
+          }
           const opt = btn.getAttribute('data-qcorrect');
+          let nextStatus = null;
+          let prevStatus = null;
           commitChange((st) => {
             const s = st.sessions.find((x) => x.id === st.currentSessionId);
             const t = s?.targets.find((x) => x.id === s.activeTargetId);
             if (!t) return;
             if (!t.qMeta) t.qMeta = {};
             if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], correctOptions: [], correctTypedAnswer: '', status: null };
-            if (!Array.isArray(t.qMeta[currentQuestionNumber].correctOptions)) t.qMeta[currentQuestionNumber].correctOptions = [];
-            const opts = t.qMeta[currentQuestionNumber].correctOptions;
+            const meta = t.qMeta[currentQuestionNumber];
+            prevStatus = meta.status;
+            if (!Array.isArray(meta.correctOptions)) meta.correctOptions = [];
+            const opts = meta.correctOptions;
             const idx = opts.indexOf(opt);
             if (idx >= 0) opts.splice(idx, 1);
             else opts.push(opt);
             if (opts.length > 0) {
-              t.qMeta[currentQuestionNumber].correctTypedAnswer = '';
+              meta.correctTypedAnswer = '';
             }
+            nextStatus = evaluateQuestionStatus(meta);
+            meta.status = nextStatus;
           });
+          if (nextStatus !== prevStatus) {
+            if (nextStatus === 'correct') {
+              showToast('Matched marked answer — Correct');
+            } else if (nextStatus === 'incorrect') {
+              showToast('Did not match marked answer — Incorrect');
+            }
+          }
+          if (!document.getElementById('adjustCountPanel').classList.contains('hidden')) {
+            syncAdjustPanel(true);
+          }
         });
       });
 
       document.getElementById('correctTypedAnswerInput')?.addEventListener('input', (e) => {
+        if (!canMarkCorrectOrIncorrectForCurrentQuestion()) {
+          e.target.value = '';
+          showToast('First solve or skip the question, then type the correct answer', 3000);
+          return;
+        }
         const val = e.target.value;
+        const selStart = e.target.selectionStart;
+        const selEnd = e.target.selectionEnd;
         const s = getCurrentSession();
         const t = s?.targets.find((x) => x.id === s.activeTargetId);
         if (!t) return;
         if (!t.qMeta) t.qMeta = {};
         if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], correctOptions: [], correctTypedAnswer: '', status: null };
-        if (Array.isArray(t.qMeta[currentQuestionNumber].correctOptions) && t.qMeta[currentQuestionNumber].correctOptions.length > 0) {
+        const meta = t.qMeta[currentQuestionNumber];
+        if (Array.isArray(meta.correctOptions) && meta.correctOptions.length > 0) {
           e.target.value = '';
           return;
         }
-        t.qMeta[currentQuestionNumber].correctTypedAnswer = val;
+        meta.correctTypedAnswer = val;
+        const prevStatus = meta.status;
+        const nextStatus = evaluateQuestionStatus(meta);
+        meta.status = nextStatus;
         saveState();
+        if (prevStatus !== nextStatus) {
+          renderQuestionsPanel();
+          const inp = document.getElementById('correctTypedAnswerInput');
+          if (inp) {
+            inp.focus();
+            if (typeof selStart === 'number' && typeof selEnd === 'number') {
+              try { inp.setSelectionRange(selStart, selEnd); } catch {}
+            }
+          }
+          if (nextStatus === 'correct') {
+            showToast('Matched marked integer answer — Correct');
+          } else if (nextStatus === 'incorrect') {
+            showToast('Did not match marked answer — Incorrect');
+          }
+          if (!document.getElementById('adjustCountPanel').classList.contains('hidden')) {
+            syncAdjustPanel(true);
+          }
+        }
       });
 
-      function hasMarkedAnswerForCurrentQuestion() {
-        const s = getCurrentSession();
-        const t = s?.targets.find((x) => x.id === s.activeTargetId);
-        const meta = t?.qMeta?.[currentQuestionNumber];
+      function hasMarkedAnswer(meta) {
         if (!meta) return false;
         const hasOpt = Array.isArray(meta.options) && meta.options.length > 0;
         const hasTyped = typeof meta.typedAnswer === 'string' && meta.typedAnswer.trim().length > 0;
         return hasOpt || hasTyped;
       }
 
-      document.getElementById('markCorrectBtn').addEventListener('click', () => {
-        if (!hasMarkedAnswerForCurrentQuestion()) {
-          showToast('First solve the question and mark your answer, then use Correct/Incorrect', 3200);
-          return;
-        }
-        commitChange((st) => {
-          const s = st.sessions.find((x) => x.id === st.currentSessionId);
-          const t = s?.targets.find((x) => x.id === s.activeTargetId);
-          if (!t) return;
-          if (!t.qMeta) t.qMeta = {};
-          if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], status: null };
-          t.qMeta[currentQuestionNumber].status =
-            t.qMeta[currentQuestionNumber].status === 'correct' ? 'answered' : 'correct';
-        });
-      });
+      // Helper: check if the user has entered a correct option or integer answer key
+      function hasCorrectAnswerKey(meta) {
+        if (!meta) return false;
+        const hasCorrectOpts = Array.isArray(meta.correctOptions) && meta.correctOptions.length > 0;
+        const hasCorrectTyped = typeof meta.correctTypedAnswer === 'string' && meta.correctTypedAnswer.trim().length > 0;
+        return hasCorrectOpts || hasCorrectTyped;
+      }
 
-      document.getElementById('markIncorrectBtn').addEventListener('click', () => {
-        if (!hasMarkedAnswerForCurrentQuestion()) {
-          showToast('First solve the question and mark your answer, then use Correct/Incorrect', 3200);
-          return;
+      // Helper: check if the entered correct option(s) or integer answer matches the user's marked answer
+      function doesCorrectMatchMarked(meta) {
+        if (!meta) return false;
+        const markedOpts = Array.isArray(meta.options)
+          ? [...new Set(meta.options)].sort()
+          : [];
+        const correctOpts = Array.isArray(meta.correctOptions)
+          ? [...new Set(meta.correctOptions)].sort()
+          : [];
+        if (correctOpts.length > 0) {
+          return (
+            markedOpts.length > 0 &&
+            markedOpts.length === correctOpts.length &&
+            markedOpts.every((opt, idx) => opt === correctOpts[idx])
+          );
         }
-        commitChange((st) => {
-          const s = st.sessions.find((x) => x.id === st.currentSessionId);
-          const t = s?.targets.find((x) => x.id === s.activeTargetId);
-          if (!t) return;
-          if (!t.qMeta) t.qMeta = {};
-          if (!t.qMeta[currentQuestionNumber]) t.qMeta[currentQuestionNumber] = { options: [], status: null };
-          t.qMeta[currentQuestionNumber].status =
-            t.qMeta[currentQuestionNumber].status === 'incorrect' ? 'answered' : 'incorrect';
-        });
-      });
+        const markedTyped = typeof meta.typedAnswer === 'string' ? meta.typedAnswer.trim() : '';
+        const correctTyped = typeof meta.correctTypedAnswer === 'string' ? meta.correctTypedAnswer.trim() : '';
+        if (correctTyped.length > 0 && markedTyped.length > 0) {
+          if (markedTyped.toLowerCase() === correctTyped.toLowerCase()) return true;
+          const numMarked = Number(markedTyped);
+          const numCorrect = Number(correctTyped);
+          if (!Number.isNaN(numMarked) && !Number.isNaN(numCorrect) && numMarked === numCorrect) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // Helper: automatically determine question status by comparing Marked Answer vs Correct Option/Integer
+      function evaluateQuestionStatus(meta) {
+        if (!meta) return null;
+        if (hasCorrectAnswerKey(meta)) {
+          return doesCorrectMatchMarked(meta) ? 'correct' : 'incorrect';
+        }
+        if (hasMarkedAnswer(meta)) return 'answered';
+        if (meta.skipped || meta.status === 'review') return 'review';
+        return null;
+      }
+
+      function canMarkCorrectOrIncorrectForCurrentQuestion() {
+        const s = getCurrentSession();
+        const t = s?.targets.find((x) => x.id === s.activeTargetId);
+        const meta = t?.qMeta?.[currentQuestionNumber];
+        if (!meta) return false;
+        return (
+          hasMarkedAnswer(meta) ||
+          meta.status === 'review' ||
+          meta.status === 'correct' ||
+          meta.status === 'incorrect' ||
+          Boolean(meta.skipped)
+        );
+      }
 
       // Honesty Prompt Typing & Enter Completion
       const honestyInput = document.getElementById('honestyInput');
@@ -2494,11 +3475,12 @@
           if (!active) return;
           const requiredText = `I have completed ${active.name.trim()} and I am completely honest to myself`;
           if (honestyInput.value === requiredText) {
-            // Check if any question is still marked as 'review' (skip for now)
+            // Check if any question is still marked as 'review' (skip for now) within active target bounds
             const qMetaMap = active.qMeta || {};
+            const { startQ, endQ } = getTargetQuestionBounds(active);
             const skippedQs = Object.keys(qMetaMap)
-              .filter((q) => qMetaMap[q] && qMetaMap[q].status === 'review')
               .map(Number)
+              .filter((q) => q >= startQ && q <= endQ && qMetaMap[q] && qMetaMap[q].status === 'review')
               .sort((a, b) => a - b);
 
             if (skippedQs.length > 0) {
@@ -2527,6 +3509,11 @@
         applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'dark');
       } catch {
         applyTheme('dark');
+      }
+      try {
+        applyTimerStyle(localStorage.getItem(TIMER_STYLE_STORAGE_KEY) || 'classic', false);
+      } catch {
+        applyTimerStyle('classic', false);
       }
       render();
     })();
